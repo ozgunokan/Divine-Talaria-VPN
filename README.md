@@ -31,24 +31,48 @@ IPv4 only for now.
 
 ## Install
 
-Download the `.apk` files for your architecture from
-[Releases](https://github.com/ozgunokan/Divine-Talaria-VPN/releases) and, on the
-router:
+From [Releases](https://github.com/ozgunokan/Divine-Talaria-VPN/releases) take
+the `divine-talaria` package for your router's architecture, plus
+`luci-app-divine-talaria` (and `luci-i18n-divine-talaria-tr` for Turkish), which
+fit every architecture. The architecture is in `/etc/os-release`
+(`OPENWRT_ARCH`).
+
+OpenWrt 25.12 and later (`apk`):
 
 ```sh
-apk add --allow-untrusted ./divine-talaria-*.apk ./luci-app-divine-talaria-*.apk
-# Turkish interface, optional:
-apk add --allow-untrusted ./luci-i18n-divine-talaria-tr-*.apk
+apk add --allow-untrusted ./divine-talaria-*_<arch>.apk \
+	./luci-app-divine-talaria-*.apk ./luci-i18n-divine-talaria-tr-*.apk
 ```
 
 `--allow-untrusted` is needed because the packages are not signed with your
 firmware's key.
 
+OpenWrt 24.10 and earlier (`opkg`):
+
+```sh
+opkg update
+opkg install ./divine-talaria_*_<arch>.ipk \
+	./luci-app-divine-talaria_*_all.ipk ./luci-i18n-divine-talaria-tr_*_all.ipk
+```
+
 Then open **VPN → Divine-Talaria** in LuCI, paste a share link on the Servers
 page and press Connect.
 
-Prebuilt `divine-talaria` packages exist for the architectures shoes publishes
-musl binaries for: aarch64, armv7, mips and x86_64.
+| Architecture | For example |
+|---|---|
+| `aarch64_cortex-a53` | MediaTek MT7981/MT7986 (filogic), Qualcomm IPQ50xx/IPQ60xx/IPQ807x |
+| `aarch64_cortex-a72` | Raspberry Pi 4 |
+| `aarch64_cortex-a76` | Raspberry Pi 5 |
+| `aarch64_generic` | ARM servers, virtual machines |
+| `arm_cortex-a7_neon-vfpv4` | Qualcomm IPQ40xx, Raspberry Pi 2 |
+| `arm_cortex-a7` | MediaTek MT7629 |
+| `arm_cortex-a9_vfpv3-d16` | Marvell Armada 38x (mvebu) |
+| `arm_cortex-a15_neon-vfpv4` | Qualcomm IPQ806x |
+| `x86_64` | PCs, mini PCs, virtual machines |
+| `mips_24kc` | Atheros/Qualcomm (ath79) |
+
+Not available: `mipsel_24kc` (MediaTek MT7621, MT76x8): shoes publishes no
+binary for it.
 
 ## Build
 
