@@ -65,7 +65,10 @@ make menuconfig    # Network → VPN → divine-talaria, LuCI → Applications �
 make package/divine-talaria/compile package/luci-app-divine-talaria/compile
 ```
 
-`tools/` holds helpers for working without a build tree: `i18n-scan.py` collects
+Or let `tools/sdk-build.sh` fetch the official SDK for one target and build
+both packages (`SDK_TARGET=qualcommax/ipq50xx` by default).
+
+`tools/` also holds helpers for working without a build tree: `i18n-scan.py` collects
 the translatable strings and checks the `.po` files, `po2lmo.py` compiles a
 `.po` into LuCI's `.lmo`.
 
