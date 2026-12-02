@@ -94,6 +94,9 @@ define Package/divine-talaria/install
 	$(INSTALL_BIN) ./files/watchdog.sh $(1)/usr/share/divine-talaria/watchdog.sh
 	$(INSTALL_DATA) ./files/stats.uc $(1)/usr/share/divine-talaria/stats.uc
 	$(INSTALL_BIN) ./files/stats.sh $(1)/usr/share/divine-talaria/stats.sh
+	$(INSTALL_BIN) ./files/close-conns.sh $(1)/usr/share/divine-talaria/close-conns.sh
+	$(INSTALL_DIR) $(1)/etc/hotplug.d/iface
+	$(INSTALL_DATA) ./files/divine-talaria.hotplug $(1)/etc/hotplug.d/iface/90-divine-talaria
 endef
 
 define Package/divine-talaria/prerm

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Divine-Talaria: when the WAN comes (back) up, the tunnel's connections
+# went out over the old link and are dead. Close them so LAN devices
+# reconnect now rather than at their next keepalive (see close-conns.sh).
+
+[ "$ACTION" = ifup ] || exit 0
+[ -n "$DEVICE" ] || exit 0
+pidof shoes >/dev/null || exit 0
+
+# only the interface that carries the default route
+[ -n "$(ip -4 route show default dev "$DEVICE" 2>/dev/null)" ] || exit 0
+
+logger -t divine-talaria "$INTERFACE is up: closing the tunnel's connections so devices reconnect"
+/usr/share/divine-talaria/close-conns.sh
