@@ -37,13 +37,17 @@ function svg(tag, attrs, children) {
 	return el;
 }
 
-// A round axis maximum above v: 1, 2 or 5 times a power of ten.
+// A round axis maximum above v, in the binary units the labels use
+// (KiB, MiB, ...): 1, 2, 4, 8, 10, 20, 40, 80, ... of that unit, so that
+// quarters of it are round too.
 function niceMax(v) {
 	if (!(v > 0))
-		return 1;
-	var p = Math.pow(10, Math.floor(Math.log10(v)));
-	var m = v / p;
-	return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p;
+		return 1024;
+	var unit = Math.pow(1024, Math.max(0, Math.floor(Math.log(v) / Math.log(1024))));
+	var m = v / unit;
+	var p = Math.pow(10, Math.floor(Math.log10(m)));
+	var r = m / p;
+	return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 4 ? 4 : r <= 8 ? 8 : 10) * p * unit;
 }
 
 function chartWidth(id) {
@@ -81,7 +85,7 @@ function legend(items) {
 function speedChart() {
 	var width = chartWidth('talaria-speed'), height = 170;
 	var max = niceMax(Math.max.apply(null, speeds.map(function(s) { return Math.max(s.up, s.down); }).concat([ 1024 ])));
-	var box = frame(width, height, max, talaria.formatRate);
+	var box = frame(width, height, max, function(v) { return talaria.formatRate(v); });
 	var step = box.w / (SPEED_POINTS - 1);
 	var off = SPEED_POINTS - speeds.length;
 	var x = function(i) { return box.l + (off + i) * step; };
@@ -164,7 +168,7 @@ function usageChart() {
 
 	var width = chartWidth('talaria-usage'), height = 200;
 	var max = niceMax(Math.max.apply(null, rows.map(function(r) { return r[1] + r[2]; }).concat([ 1024 ])));
-	var box = frame(width, height, max, talaria.formatBytes);
+	var box = frame(width, height, max, function(v) { return talaria.formatBytes(v); });
 	var slot = box.w / rows.length;
 	var bw = Math.max(2, slot * 0.7);
 	var y = function(v) { return box.h * v / max; };
