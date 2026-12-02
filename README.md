@@ -67,6 +67,8 @@ make package/divine-talaria/compile package/luci-app-divine-talaria/compile
 
 Or let `tools/sdk-build.sh` fetch the official SDK for one target and build
 both packages (`SDK_TARGET=qualcommax/ipq50xx` by default).
+`tools/release-build.sh` builds the release set: every architecture below, for
+OpenWrt 25.12 (`.apk`) and 24.10 (`.ipk`).
 
 `tools/` also holds helpers for working without a build tree: `i18n-scan.py` collects
 the translatable strings and checks the `.po` files, `po2lmo.py` compiles a
