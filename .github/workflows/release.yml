@@ -91,6 +91,13 @@ jobs:
       - name: Checksums
         run: |
           cd dist
+          # the architecture-independent packages come out of every job and
+          # must be the same version each time
+          for p in 'luci-app-divine-talaria*.apk' 'luci-app-divine-talaria*.ipk' \
+                   'luci-i18n-divine-talaria-tr*.apk' 'luci-i18n-divine-talaria-tr*.ipk'; do
+            n=$(find . -name "$p" | wc -l)
+            [ "$n" = 1 ] || { echo "::error::$n files match $p"; find . -name "$p"; exit 1; }
+          done
           find . -type f \( -name '*.apk' -o -name '*.ipk' \) | sort | xargs sha256sum > SHA256SUMS
           cat SHA256SUMS
 

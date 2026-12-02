@@ -4,8 +4,8 @@ Divine-Talaria VPN @VERSION@: an OpenWrt VPN client built on [shoes](https://git
 
 | OpenWrt | Package format | Files |
 |---|---|---|
-| 25.12 and later | `.apk` | `divine-talaria-@VERSION@-r*_<arch>.apk`, `luci-app-divine-talaria-@VERSION@-r*.apk`, `luci-i18n-divine-talaria-tr-*.apk` |
-| 24.10 and earlier | `.ipk` | `divine-talaria_@VERSION@-r*_<arch>.ipk`, `luci-app-divine-talaria_@VERSION@-r*_all.ipk`, `luci-i18n-divine-talaria-tr_*_all.ipk` |
+| 25.12 and later | `.apk` | `divine-talaria-@VERSION@-r*_<arch>.apk`, `luci-app-divine-talaria-@VERSION@-r*.apk`, `luci-i18n-divine-talaria-tr-@VERSION@-r*.apk` |
+| 24.10 and earlier | `.ipk` | `divine-talaria_@VERSION@-r*_<arch>.ipk`, `luci-app-divine-talaria_@VERSION@-r*_all.ipk`, `luci-i18n-divine-talaria-tr_@VERSION@-r*_all.ipk` |
 
 Your architecture is `OPENWRT_ARCH` in `/etc/os-release`. The LuCI and Turkish packages fit every architecture.
 
