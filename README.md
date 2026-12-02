@@ -31,13 +31,18 @@ IPv4 only for now.
 
 ## Install
 
-Download both `.apk` files for your architecture from
+Download the `.apk` files for your architecture from
 [Releases](https://github.com/ozgunokan/Divine-Talaria-VPN/releases) and, on the
 router:
 
 ```sh
 apk add --allow-untrusted ./divine-talaria-*.apk ./luci-app-divine-talaria-*.apk
+# Turkish interface, optional:
+apk add --allow-untrusted ./luci-i18n-divine-talaria-tr-*.apk
 ```
+
+`--allow-untrusted` is needed because the packages are not signed with your
+firmware's key.
 
 Then open **VPN → Divine-Talaria** in LuCI, paste a share link on the Servers
 page and press Connect.
