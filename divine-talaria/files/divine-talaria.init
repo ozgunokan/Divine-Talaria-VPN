@@ -13,9 +13,10 @@ CONF=$CONF_DIR/config.yaml
 
 start_service() {
 	config_load divine-talaria
-	local enabled threads log_level watchdog
+	local enabled threads log_level watchdog stats
 	config_get_bool enabled main enabled 0
 	config_get_bool watchdog main watchdog 0
+	config_get_bool stats main stats 1
 	config_get threads main threads 2
 	config_get log_level main log_level info
 
@@ -54,6 +55,14 @@ start_service() {
 	# if the generated config changes (e.g. the server IP), the instance restarts
 	procd_set_param file /etc/config/divine-talaria "$CONF"
 	procd_close_instance
+
+	# usage statistics for the Traffic page charts
+	if [ "$stats" = 1 ]; then
+		procd_open_instance stats
+		procd_set_param command /usr/share/divine-talaria/stats.sh
+		procd_set_param respawn 3600 5 0
+		procd_close_instance
+	fi
 }
 
 stop_service() {

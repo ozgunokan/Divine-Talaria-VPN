@@ -31,6 +31,8 @@ var callDelayTest = rpc.declare({ object: 'divine-talaria', method: 'delay_test'
 var callCloseConnection = rpc.declare({
 	object: 'divine-talaria', method: 'close_connection', params: [ 'id' ]
 });
+var callStats = rpc.declare({ object: 'divine-talaria', method: 'stats' });
+var callStatsReset = rpc.declare({ object: 'divine-talaria', method: 'stats_reset' });
 var callHostHints = rpc.declare({
 	object: 'luci-rpc', method: 'getHostHints', expect: { '': {} }
 });
@@ -95,6 +97,8 @@ return baseclass.extend({
 	traffic: callTraffic,
 	delayTest: callDelayTest,
 	closeConnection: callCloseConnection,
+	stats: callStats,
+	statsReset: callStatsReset,
 	hostHints: callHostHints,
 	errText: errText,
 

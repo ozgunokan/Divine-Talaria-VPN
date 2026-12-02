@@ -1,0 +1,117 @@
+name: Release
+
+# Pushing a tag vX.Y.Z builds every package with the official OpenWrt SDKs
+# and publishes them as the GitHub release of that tag:
+#
+#   git tag v0.2.0 && git push origin v0.2.0
+#
+# Run it by hand (Actions -> Release -> Run workflow) to build without
+# publishing; the packages are then kept as a workflow artifact.
+
+on:
+  push:
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.release }} ${{ matrix.target }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # keep in step with RELEASES / TARGETS in tools/release-build.sh
+        release: [ '25.12.6', '24.10.8' ]
+        target:
+          - mediatek/filogic
+          - bcm27xx/bcm2711
+          - bcm27xx/bcm2712
+          - armsr/armv8
+          - ipq40xx/generic
+          - mediatek/mt7629
+          - mvebu/cortexa9
+          - ipq806x/generic
+          - x86/64
+          - ath79/generic
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag against the package versions
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          tag=${GITHUB_REF_NAME#v}
+          for m in divine-talaria/Makefile luci-app-divine-talaria/Makefile; do
+            v=$(sed -n 's/^PKG_VERSION:=//p' "$m")
+            [ "$v" = "$tag" ] || { echo "::error file=$m::PKG_VERSION is $v, the tag is $GITHUB_REF_NAME"; exit 1; }
+          done
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential clang flex bison g++ gawk gettext \
+            git libncurses-dev libssl-dev python3-setuptools rsync swig unzip \
+            zlib1g-dev file wget zstd > /dev/null
+
+      - name: Build
+        env:
+          ONLY: ${{ matrix.release }}:${{ matrix.target }}
+          WORK: ${{ runner.temp }}/work
+          OUT: ${{ github.workspace }}/dist
+        run: sh tools/release-build.sh
+
+      - name: Name the artifact
+        id: name
+        run: echo "name=pkg-${{ matrix.release }}-$(echo '${{ matrix.target }}' | tr / -)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.name.outputs.name }}
+          path: |
+            dist/*/*.apk
+            dist/*/*.ipk
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pkg-*
+          path: dist
+          merge-multiple: true
+
+      - name: Checksums
+        run: |
+          cd dist
+          find . -type f \( -name '*.apk' -o -name '*.ipk' \) | sort | xargs sha256sum > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Keep the packages (manual run)
+        if: "!startsWith(github.ref, 'refs/tags/')"
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: dist
+          retention-days: 14
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$GITHUB_REF_NAME
+          sed "s/@VERSION@/${tag#v}/g" .github/release-notes.md > notes.md
+          files=$(find dist -type f \( -name '*.apk' -o -name '*.ipk' -o -name SHA256SUMS \) | sort)
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" $files --clobber
+          else
+            gh release create "$tag" --title "Divine-Talaria VPN ${tag#v}" --notes-file notes.md $files
+          fi

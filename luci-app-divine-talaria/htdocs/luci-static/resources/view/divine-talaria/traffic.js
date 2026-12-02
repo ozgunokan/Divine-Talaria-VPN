@@ -16,6 +16,224 @@ var prevConn = {};           // connection id -> { at, up, down }, for per-row s
 var filterText = '';
 var lastData = null;
 var delays = null;           // results of the last delay test
+var speeds = [];             // last SPEED_POINTS rates, for the live chart
+var usage = null;            // hour/day/month counts from the router
+var usageRange = 'hour';
+var usageTick = 0;
+
+var SPEED_POINTS = 60;       // 3 minutes at one sample every 3 seconds
+var COLOR_DOWN = '#2196f3';
+var COLOR_UP = '#ff9800';
+var SVGNS = 'http://www.w3.org/2000/svg';
+
+// --- charts (plain SVG, no library) ------------------------------------------
+
+function svg(tag, attrs, children) {
+	var el = document.createElementNS(SVGNS, tag);
+	Object.keys(attrs || {}).forEach(function(k) { el.setAttribute(k, attrs[k]); });
+	(children || []).forEach(function(c) {
+		el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+	});
+	return el;
+}
+
+// A round axis maximum above v: 1, 2 or 5 times a power of ten.
+function niceMax(v) {
+	if (!(v > 0))
+		return 1;
+	var p = Math.pow(10, Math.floor(Math.log10(v)));
+	var m = v / p;
+	return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p;
+}
+
+function chartWidth(id) {
+	var el = document.getElementById(id);
+	return Math.max(280, (el && el.clientWidth) || 600);
+}
+
+// Horizontal grid lines with labels on the left; returns the plot box.
+function frame(width, height, max, fmt) {
+	var box = { l: 64, r: 8, t: 8, b: 22 };
+	box.w = width - box.l - box.r;
+	box.h = height - box.t - box.b;
+	var g = [];
+	for (var i = 0; i <= 4; i++) {
+		var y = box.t + box.h - box.h * i / 4;
+		g.push(svg('line', { x1: box.l, x2: width - box.r, y1: y, y2: y,
+			stroke: 'currentColor', 'stroke-opacity': i ? 0.12 : 0.35 }));
+		g.push(svg('text', { x: box.l - 6, y: y + 4, 'text-anchor': 'end',
+			'font-size': 11, fill: 'currentColor', 'fill-opacity': 0.65 }, [ fmt(max * i / 4) ]));
+	}
+	box.grid = g;
+	return box;
+}
+
+function legend(items) {
+	return E('div', { 'style': 'display:flex;gap:1.2em;flex-wrap:wrap;margin:.3em 0 .5em' },
+		items.map(function(it) {
+			return E('span', { 'style': 'white-space:nowrap' }, [
+				E('span', { 'style': 'display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-right:.35em;vertical-align:-1px;background:' + it[0] }),
+				it[1]
+			]);
+		}));
+}
+
+function speedChart() {
+	var width = chartWidth('talaria-speed'), height = 170;
+	var max = niceMax(Math.max.apply(null, speeds.map(function(s) { return Math.max(s.up, s.down); }).concat([ 1024 ])));
+	var box = frame(width, height, max, talaria.formatRate);
+	var step = box.w / (SPEED_POINTS - 1);
+	var off = SPEED_POINTS - speeds.length;
+	var x = function(i) { return box.l + (off + i) * step; };
+	var y = function(v) { return box.t + box.h - box.h * Math.min(v, max) / max; };
+
+	var line = function(key) {
+		return speeds.map(function(s, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(s[key]).toFixed(1); }).join('');
+	};
+	var parts = box.grid.slice();
+	if (speeds.length > 1) {
+		var base = (box.t + box.h).toFixed(1);
+		parts.push(svg('path', { d: line('down') + 'L' + x(speeds.length - 1).toFixed(1) + ',' + base + 'L' + x(0).toFixed(1) + ',' + base + 'Z',
+			fill: COLOR_DOWN, 'fill-opacity': 0.18, stroke: 'none' }));
+		parts.push(svg('path', { d: line('down'), fill: 'none', stroke: COLOR_DOWN, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+		parts.push(svg('path', { d: line('up'), fill: 'none', stroke: COLOR_UP, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+	}
+	parts.push(svg('text', { x: box.l, y: height - 5, 'font-size': 11, fill: 'currentColor', 'fill-opacity': 0.65 }, [ _('3 minutes ago') ]));
+	parts.push(svg('text', { x: width - box.r, y: height - 5, 'text-anchor': 'end', 'font-size': 11, fill: 'currentColor', 'fill-opacity': 0.65 }, [ _('now') ]));
+
+	var last = speeds[speeds.length - 1] || { up: 0, down: 0 };
+	return [
+		legend([ [ COLOR_DOWN, _('Download speed') + ': ' + talaria.formatRate(last.down) ],
+		         [ COLOR_UP, _('Upload speed') + ': ' + talaria.formatRate(last.up) ] ]),
+		svg('svg', { width: width, height: height, viewBox: '0 0 ' + width + ' ' + height, style: 'display:block;max-width:100%' }, parts)
+	];
+}
+
+// Keys going back from the router's current one: "YYYY-MM-DD HH", "YYYY-MM-DD", "YYYY-MM".
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+function lastKeys(range, current, count) {
+	var p = current.split(/[- ]/).map(Number);
+	var out = [];
+	for (var i = count - 1; i >= 0; i--) {
+		var d;
+		if (range === 'hour') {
+			d = new Date(Date.UTC(p[0], p[1] - 1, p[2], p[3] - i));
+			out.push(d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()) + ' ' + pad(d.getUTCHours()));
+		}
+		else if (range === 'day') {
+			d = new Date(Date.UTC(p[0], p[1] - 1, p[2] - i));
+			out.push(d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()));
+		}
+		else {
+			d = new Date(Date.UTC(p[0], p[1] - 1 - i, 1));
+			out.push(d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1));
+		}
+	}
+	return out;
+}
+
+var MONTHS = null;
+function monthName(m) {
+	MONTHS = MONTHS || [ _('Jan'), _('Feb'), _('Mar'), _('Apr'), _('May'), _('Jun'),
+		_('Jul'), _('Aug'), _('Sep'), _('Oct'), _('Nov'), _('Dec') ];
+	return MONTHS[m - 1];
+}
+
+function keyLabel(range, key) {
+	var p = key.split(/[- ]/).map(Number);
+	if (range === 'hour')
+		return pad(p[3]) + ':00';
+	if (range === 'day')
+		return p[2] + ' ' + monthName(p[1]);
+	return monthName(p[1]) + ' ' + p[0];
+}
+
+function sumOf(list, key) {
+	var t = [ 0, 0 ];
+	(list || []).forEach(function(r) { if (r[0].indexOf(key) === 0) { t[0] += r[1]; t[1] += r[2]; } });
+	return t;
+}
+
+function usageChart() {
+	var counts = { hour: 24, day: 30, month: 12 }[usageRange];
+	var keys = lastKeys(usageRange, usage.current[usageRange], counts);
+	var byKey = {};
+	(usage[usageRange] || []).forEach(function(r) { byKey[r[0]] = r; });
+	var rows = keys.map(function(k) { var r = byKey[k]; return [ k, r ? r[1] : 0, r ? r[2] : 0 ]; });
+
+	var width = chartWidth('talaria-usage'), height = 200;
+	var max = niceMax(Math.max.apply(null, rows.map(function(r) { return r[1] + r[2]; }).concat([ 1024 ])));
+	var box = frame(width, height, max, talaria.formatBytes);
+	var slot = box.w / rows.length;
+	var bw = Math.max(2, slot * 0.7);
+	var y = function(v) { return box.h * v / max; };
+	var parts = box.grid.slice();
+	// a label every few bars, so they do not overlap
+	var every = Math.ceil(rows.length / Math.max(1, Math.floor(box.w / 56)));
+
+	rows.forEach(function(r, i) {
+		var x = box.l + i * slot + (slot - bw) / 2;
+		var hd = y(r[2]), hu = y(r[1]);
+		var base = box.t + box.h;
+		var tip = keyLabel(usageRange, r[0]) + (usageRange === 'hour' ? ' (' + r[0].substr(0, 10) + ')' : '') +
+			'\n↓ ' + talaria.formatBytes(r[2]) + '\n↑ ' + talaria.formatBytes(r[1]);
+		parts.push(svg('g', {}, [
+			svg('title', {}, [ tip ]),
+			// a full-height hover target, so thin or empty bars still show their numbers
+			svg('rect', { x: box.l + i * slot, y: box.t, width: slot, height: box.h, fill: 'transparent' }),
+			svg('rect', { x: x, y: base - hd, width: bw, height: hd, fill: COLOR_DOWN }),
+			svg('rect', { x: x, y: base - hd - hu, width: bw, height: hu, fill: COLOR_UP })
+		]));
+		if ((rows.length - 1 - i) % every === 0)
+			parts.push(svg('text', { x: box.l + i * slot + slot / 2, y: height - 5, 'text-anchor': 'middle',
+				'font-size': 11, fill: 'currentColor', 'fill-opacity': 0.65 }, [ keyLabel(usageRange, r[0]) ]));
+	});
+
+	return svg('svg', { width: width, height: height, viewBox: '0 0 ' + width + ' ' + height, style: 'display:block;max-width:100%' }, parts);
+}
+
+function usageSection(view) {
+	if (!usage)
+		return E('em', { 'class': 'talaria-dim' }, _('Loading…'));
+
+	var today = sumOf(usage.day, usage.current.day);
+	var month = sumOf(usage.month, usage.current.month);
+	var fmt = function(t) {
+		return talaria.formatBytes(t[0] + t[1]) + '  (↓ ' + talaria.formatBytes(t[1]) + '  ↑ ' + talaria.formatBytes(t[0]) + ')';
+	};
+
+	var tabs = [ [ 'hour', _('Last 24 hours') ], [ 'day', _('Last 30 days') ], [ 'month', _('Last 12 months') ] ];
+	return [
+		usage.enabled ? '' : E('div', { 'class': 'alert-message' }, [
+			_('Usage statistics are off, so nothing new is counted.'), ' ',
+			E('a', { 'href': L.url('admin', 'vpn', 'divine-talaria', 'settings') }, _('Settings'))
+		]),
+		talaria.scroll(E('div', { 'class': 'table talaria-table' }, [
+			E('div', { 'class': 'tr' }, [
+				E('div', { 'class': 'td left', 'style': 'width:35%' }, _('Today')),
+				E('div', { 'class': 'td left' }, fmt(today))
+			]),
+			E('div', { 'class': 'tr' }, [
+				E('div', { 'class': 'td left' }, _('This month')),
+				E('div', { 'class': 'td left' }, fmt(month))
+			])
+		])),
+		E('div', { 'style': 'display:flex;gap:.4em;flex-wrap:wrap;margin:.8em 0 .2em' }, tabs.map(function(t) {
+			return E('button', {
+				'class': 'cbi-button' + (t[0] === usageRange ? ' cbi-button-action' : ''),
+				'click': function() { usageRange = t[0]; view.drawUsage(); }
+			}, t[1]);
+		}).concat([
+			E('button', {
+				'class': 'cbi-button cbi-button-remove', 'style': 'margin-left:auto',
+				'click': ui.createHandlerFn(view, 'handleStatsReset')
+			}, _('Reset statistics'))
+		])),
+		legend([ [ COLOR_DOWN, _('Download traffic') ], [ COLOR_UP, _('Upload traffic') ] ]),
+		usageChart()
+	];
+}
 
 function deviceName(ip) {
 	if (!ip)
@@ -44,6 +262,9 @@ function summary(d) {
 		var s = (now - prev.at) / 1000;
 		up = Math.max(0, (d.upload_total - prev.up) / s);
 		down = Math.max(0, (d.download_total - prev.down) / s);
+		speeds.push({ up: up, down: down });
+		if (speeds.length > SPEED_POINTS)
+			speeds.shift();
 	}
 	prev = { at: now, up: d.upload_total, down: d.download_total };
 
@@ -186,7 +407,8 @@ return view.extend({
 	load: function() {
 		return Promise.all([
 			talaria.traffic(LIMIT).catch(function(e) { return { error: e.message }; }),
-			talaria.hostHints().catch(function() { return {}; })
+			talaria.hostHints().catch(function() { return {}; }),
+			talaria.stats().catch(function() { return null; })
 		]);
 	},
 
@@ -198,19 +420,50 @@ return view.extend({
 		};
 		if (!d || d.error) {
 			set('talaria-traffic-summary', notRunning());
+			set('talaria-speed', []);
 			set('talaria-traffic-group', []);
 			set('talaria-traffic-conns', []);
 			return;
 		}
 		set('talaria-traffic-summary', summary(d));
+		set('talaria-speed', speedChart());
 		set('talaria-traffic-group', groupSection(d, this));
 		set('talaria-traffic-conns', connectionTable(d, this));
 	},
 
+	drawUsage: function() {
+		var el = document.getElementById('talaria-usage');
+		if (el)
+			dom.content(el, usageSection(this));
+	},
+
+	loadUsage: function() {
+		return talaria.stats().then(L.bind(function(s) {
+			usage = s;
+			this.drawUsage();
+		}, this)).catch(function() {});
+	},
+
 	refresh: function() {
+		// the counts move once a minute; the live numbers every poll
+		if (++usageTick >= 20) {
+			usageTick = 0;
+			this.loadUsage();
+		}
 		return talaria.traffic(LIMIT).then(L.bind(this.draw, this)).catch(L.bind(function(e) {
 			this.draw({ error: e.message });
 		}, this));
+	},
+
+	handleStatsReset: function() {
+		if (!confirm(_('Delete all usage statistics? This cannot be undone.')))
+			return;
+		return talaria.statsReset().then(L.bind(function(res) {
+			talaria.checked(res);
+			return this.loadUsage();
+		}, this)).catch(function(err) {
+			ui.addNotification(null, E('p', _('Could not reset: %s').format(err.message)), 'error');
+		});
 	},
 
 	handleDelayTest: function() {
@@ -256,6 +509,9 @@ return view.extend({
 		prev = null;
 		prevConn = {};
 		delays = null;
+		speeds = [];
+		usage = data[2] || null;
+		usageTick = 0;
 
 		var self = this;
 		var filter = E('input', {
@@ -270,7 +526,14 @@ return view.extend({
 			E('h2', {}, _('Traffic')),
 			E('div', { 'class': 'cbi-map-descr' },
 				_('What is going through the tunnel right now. Site names are read from the connection itself (TLS SNI or HTTP Host); where there is none, the address is shown.')),
-			E('div', { 'class': 'cbi-section' }, E('div', { 'id': 'talaria-traffic-summary' })),
+			E('div', { 'class': 'cbi-section' }, [
+				E('div', { 'id': 'talaria-traffic-summary' }),
+				E('div', { 'id': 'talaria-speed', 'style': 'margin-top:.6em' })
+			]),
+			E('div', { 'class': 'cbi-section' }, [
+				E('h3', {}, _('Usage')),
+				E('div', { 'id': 'talaria-usage' })
+			]),
 			E('div', { 'id': 'talaria-traffic-group' }),
 			E('div', { 'class': 'cbi-section' }, [
 				E('h3', {}, _('Connections')),
@@ -285,7 +548,13 @@ return view.extend({
 			])
 		]);
 
-		window.setTimeout(L.bind(function() { this.draw(data[0]); }, this), 0);
+		window.setTimeout(L.bind(function() { this.draw(data[0]); this.drawUsage(); }, this), 0);
+		// charts are drawn to the width they have; redraw when it changes
+		var resized = null;
+		window.addEventListener('resize', L.bind(function() {
+			window.clearTimeout(resized);
+			resized = window.setTimeout(L.bind(function() { this.drawUsage(); this.draw(lastData); }, this), 200);
+		}, this));
 		poll.add(L.bind(this.refresh, this), 3);
 		return page;
 	},

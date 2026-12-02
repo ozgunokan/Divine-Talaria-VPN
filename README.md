@@ -23,7 +23,11 @@ This repository is an OpenWrt feed of its own.
   (url-test), or in turn (round-robin).
 - **Rules** — per domain, IP range and port: through the VPN, direct, or blocked.
 - **DNS** through the tunnel, and optionally the router's own traffic too.
-- **Traffic page** — live connections with device and site names, latency test.
+- **Traffic page** — live speed chart, usage per hour, day and month, live
+  connections with device and site names, latency test.
+- **ChaCha20 on CPUs without AES** — picked automatically for REALITY and VMess
+  servers when the CPU has no AES instructions (MIPS, most 32-bit ARM,
+  Raspberry Pi 4).
 - **WAN watchdog** — restarts a mobile WAN whose modem dropped its data session
   while the interface still looks up.
 
@@ -91,8 +95,13 @@ make package/divine-talaria/compile package/luci-app-divine-talaria/compile
 
 Or let `tools/sdk-build.sh` fetch the official SDK for one target and build
 both packages (`SDK_TARGET=qualcommax/ipq50xx` by default).
-`tools/release-build.sh` builds the release set: every architecture below, for
+`tools/release-build.sh` builds the release set: every architecture above, for
 OpenWrt 25.12 (`.apk`) and 24.10 (`.ipk`).
+
+Releases are built by GitHub Actions: pushing a tag `vX.Y.Z` (matching
+`PKG_VERSION` in both Makefiles) builds all packages and publishes them as the
+release of that tag. Running the Release workflow by hand builds them without
+publishing.
 
 `tools/` also holds helpers for working without a build tree: `i18n-scan.py` collects
 the translatable strings and checks the `.po` files, `po2lmo.py` compiles a

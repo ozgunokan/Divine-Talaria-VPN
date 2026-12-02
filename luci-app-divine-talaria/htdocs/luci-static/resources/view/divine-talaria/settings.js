@@ -11,12 +11,14 @@ return view.extend({
 	load: function() {
 		return Promise.all([
 			uci.load('divine-talaria'),
-			talaria.hostHints().catch(function() { return {}; })
+			talaria.hostHints().catch(function() { return {}; }),
+			talaria.about().catch(function() { return {}; })
 		]);
 	},
 
 	render: function(data) {
 		var hints = data[1] || {};
+		var aes = (data[2] || {}).cpu_aes;
 		var m, s, o;
 
 		// IP -> name list, so a device is picked rather than typed.
@@ -64,6 +66,20 @@ return view.extend({
 		o = s.taboption('general', form.Flag, 'watchdog', _('WAN watchdog'),
 			_('A mobile modem can lose its data session while the interface still looks up. Every 30 seconds the watchdog checks the WAN: the modem\'s own session state (QMI modems), and whether packets still arrive. When the line is dead it restarts the WAN interface — after 1 minute for a dropped modem session, after 2 minutes for a silent line. Repeated restarts wait longer each time, up to 30 minutes. It runs even while the tunnel is off.'));
 		o.default = '0';
+
+		o = s.taboption('general', form.ListValue, 'cipher', _('Encryption preference'),
+			(aes == null ? '' : (aes
+				? _('This router\'s CPU has AES instructions, so Automatic uses AES-GCM.')
+				: _('This router\'s CPU has no AES instructions, so Automatic uses ChaCha20.')) + ' ') +
+			_('AES-GCM is fast only on CPUs with AES instructions; without them ChaCha20-Poly1305 is several times faster and lightens the CPU. It applies to REALITY servers (ChaCha20 is offered first, the server follows) and to VMess servers set to Automatic. TLS, Hysteria2 and TUIC servers always offer AES-GCM first, and Shadowsocks uses the cipher in its link.'));
+		o.value('auto', _('Automatic — by the CPU (recommended)'));
+		o.value('aes', 'AES-GCM');
+		o.value('chacha20', 'ChaCha20-Poly1305');
+		o.default = 'auto';
+
+		o = s.taboption('general', form.Flag, 'stats', _('Keep usage statistics'),
+			_('Counts the traffic through the tunnel per hour, day and month for the charts on the Traffic page. Kept across reboots: written to flash once an hour.'));
+		o.default = '1';
 
 		o = s.taboption('general', form.ListValue, 'log_level', _('shoes log level'),
 			_('Shown on the Log page. debug writes a line for every connection; turn it on only while hunting a problem.'));

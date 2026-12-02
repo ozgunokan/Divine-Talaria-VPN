@@ -136,9 +136,10 @@ function parse_vmess(url) {
 	const n = { type: 'vmess', uuid: j.id, address: '' + j.add, port: '' + j.port };
 	stream_fields(n, q, 'none');
 
-	// Xray's "auto" picks AES-GCM on hardware with AES, like this router
+	// "auto" is left empty: gen.uc then picks AES-GCM or ChaCha20 by the
+	// main.cipher setting and whether the CPU has AES instructions
 	switch (j.scy || 'auto') {
-	case 'auto':
+	case 'auto':              break;
 	case 'aes-128-gcm':       n.cipher = 'aes-128-gcm'; break;
 	case 'chacha20-poly1305': n.cipher = 'chacha20-poly1305'; break;
 	case 'none':

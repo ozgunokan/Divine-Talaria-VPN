@@ -50,6 +50,32 @@ function is_ipv4(s) {
 	return match(s, /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/) != null;
 }
 
+// --- cipher preference -------------------------------------------------------
+
+// AES-GCM is fast only with AES instructions in the CPU; without them (MIPS,
+// most 32-bit ARM, Raspberry Pi 4) ChaCha20-Poly1305 is several times faster.
+// ARM lists them as "aes" under Features, x86 under flags.
+function cpu_has_aes() {
+	for (let l in split(readfile('/proc/cpuinfo') ?? '', '\n')) {
+		const m = match(l, /^(Features|flags)\s*:(.*)$/);
+		if (m && match(m[2], /(^|\s)aes(\s|$)/))
+			return true;
+	}
+	return false;
+}
+
+// main.cipher: auto (by the CPU), aes or chacha20.
+function prefer_chacha() {
+	const c = uci.get(PKG, 'main', 'cipher') ?? 'auto';
+	if (c == 'chacha20')
+		return true;
+	if (c == 'aes')
+		return false;
+	return !cpu_has_aes();
+}
+
+let CHACHA = false;
+
 // --- server address resolution ---------------------------------------------
 
 function cache_path(host) {
@@ -143,7 +169,8 @@ function base_protocol(n, id) {
 	case 'vmess':
 		if (!n.uuid)
 			fail(`server ${id}: uuid is empty`);
-		return { type: 'vmess', user_id: n.uuid, cipher: n.cipher || 'aes-128-gcm' };
+		return { type: 'vmess', user_id: n.uuid,
+			cipher: n.cipher || (CHACHA ? 'chacha20-poly1305' : 'aes-128-gcm') };
 	case 'trojan':
 		if (!n.password)
 			fail(`server ${id}: password is empty`);
@@ -213,6 +240,11 @@ function tcp_protocol(n, id) {
 			vision: vision,
 			protocol: proto,
 		};
+		// The server takes the client's first choice it supports (Xray does,
+		// like Go's TLS), so listing ChaCha20 first gets ChaCha20.
+		if (CHACHA)
+			proto.cipher_suites = [ 'TLS_CHACHA20_POLY1305_SHA256',
+				'TLS_AES_128_GCM_SHA256', 'TLS_AES_256_GCM_SHA384' ];
 		break;
 
 	case 'none':
@@ -457,6 +489,7 @@ if (!WAN)
 	writefile(`${RUN_DIR}/wan_device`, '');
 
 const rules = build_rules(main);
+CHACHA = prefer_chacha();
 
 const cfg = [
 	build_upstream(main.server),

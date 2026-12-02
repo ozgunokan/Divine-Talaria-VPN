@@ -271,6 +271,19 @@ function watchdog_state(on) {
 	return w;
 }
 
+const STATS_RAM = '/var/run/divine-talaria/stats.json';
+const STATS_FLASH = '/etc/divine-talaria/stats.json';
+
+// Same test as gen.uc: AES instructions listed by the CPU.
+function cpu_has_aes() {
+	for (let l in split(readfile('/proc/cpuinfo') ?? '', '\n')) {
+		const m = match(l, /^(Features|flags)\s*:(.*)$/);
+		if (m && match(m[2], /(^|\s)aes(\s|$)/))
+			return true;
+	}
+	return false;
+}
+
 function routing_active(table) {
 	return index(cmd('ip rule 2>/dev/null'), `lookup ${table}`) >= 0;
 }
@@ -687,7 +700,41 @@ const methods = {
 				system: board.release?.description,
 				arch: board.release?.target,
 				kernel: board.kernel,
+				cpu_aes: cpu_has_aes(),
 			};
+		}
+	},
+
+	// Usage per hour (last 48), day (last 62) and month (last 24), oldest
+	// first, as [ key, upload, download ]. Written by stats.uc.
+	stats: {
+		call: function() {
+			let s;
+			for (let f in [ STATS_RAM, STATS_FLASH ]) {
+				try { s = json(readfile(f) ?? ''); } catch (e) { s = null; }
+				if (s)
+					break;
+			}
+			// the router's current hour/day/month, so the page counts back
+			// from the router's clock and time zone, not the browser's
+			const tm = localtime(time());
+			const d = sprintf('%04d-%02d-%02d', tm.year, tm.mon, tm.mday);
+			const out = { current: { hour: sprintf('%s %02d', d, tm.hour), day: d, month: substr(d, 0, 7) } };
+			for (let b in [ 'hour', 'day', 'month' ]) {
+				const o = s?.[b] ?? {};
+				out[b] = map(sort(keys(o)), k => [ k, o[k][0], o[k][1] ]);
+			}
+			const uci = cursor();
+			uci.load(PKG);
+			out.enabled = (uci.get(PKG, 'main', 'stats') ?? '1') == '1';
+			return out;
+		}
+	},
+
+	stats_reset: {
+		call: function() {
+			system('ucode /usr/share/divine-talaria/stats.uc reset >/dev/null 2>&1');
+			return { ok: true };
 		}
 	},
 

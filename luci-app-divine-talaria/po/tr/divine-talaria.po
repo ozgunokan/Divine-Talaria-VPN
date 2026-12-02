@@ -920,3 +920,108 @@ msgstr "yanıt yok"
 
 msgid "the tunnel is not running"
 msgstr "tünel çalışmıyor"
+
+msgid "3 minutes ago"
+msgstr "3 dakika önce"
+
+msgid "now"
+msgstr "şimdi"
+
+msgid "Download speed"
+msgstr "İndirme hızı"
+
+msgid "Upload speed"
+msgstr "Yükleme hızı"
+
+msgid "Usage"
+msgstr "Kullanım"
+
+msgid "Today"
+msgstr "Bugün"
+
+msgid "This month"
+msgstr "Bu ay"
+
+msgid "Last 24 hours"
+msgstr "Son 24 saat"
+
+msgid "Last 30 days"
+msgstr "Son 30 gün"
+
+msgid "Last 12 months"
+msgstr "Son 12 ay"
+
+msgid "Loading…"
+msgstr "Yükleniyor…"
+
+msgid "Reset statistics"
+msgstr "İstatistikleri sıfırla"
+
+msgid "Delete all usage statistics? This cannot be undone."
+msgstr "Bütün kullanım istatistikleri silinsin mi? Bu geri alınamaz."
+
+msgid "Could not reset: %s"
+msgstr "Sıfırlanamadı: %s"
+
+msgid "Usage statistics are off, so nothing new is counted."
+msgstr "Kullanım istatistikleri kapalı, yeni trafik sayılmıyor."
+
+msgid "Keep usage statistics"
+msgstr "Kullanım istatistiklerini tut"
+
+msgid "Counts the traffic through the tunnel per hour, day and month for the charts on the Traffic page. Kept across reboots: written to flash once an hour."
+msgstr "Trafik sayfasındaki grafikler için tünelden geçen trafiği saat, gün ve ay olarak sayar. Yeniden başlatmada kaybolmaz: saatte bir flash'a yazılır."
+
+msgid "Encryption preference"
+msgstr "Şifreleme tercihi"
+
+msgid "Automatic — by the CPU (recommended)"
+msgstr "Otomatik — işlemciye göre (önerilen)"
+
+msgid "Automatic (Settings → Encryption preference)"
+msgstr "Otomatik (Ayarlar → Şifreleme tercihi)"
+
+msgid "This router's CPU has AES instructions, so Automatic uses AES-GCM."
+msgstr "Bu router'ın işlemcisinde AES komutları var, bu yüzden Otomatik AES-GCM kullanır."
+
+msgid "This router's CPU has no AES instructions, so Automatic uses ChaCha20."
+msgstr "Bu router'ın işlemcisinde AES komutları yok, bu yüzden Otomatik ChaCha20 kullanır."
+
+msgid "AES-GCM is fast only on CPUs with AES instructions; without them ChaCha20-Poly1305 is several times faster and lightens the CPU. It applies to REALITY servers (ChaCha20 is offered first, the server follows) and to VMess servers set to Automatic. TLS, Hysteria2 and TUIC servers always offer AES-GCM first, and Shadowsocks uses the cipher in its link."
+msgstr "AES-GCM sadece AES komutları olan işlemcilerde hızlıdır; bunlar yoksa ChaCha20-Poly1305 birkaç kat daha hızlıdır ve işlemciyi rahatlatır. REALITY sunucularında (ChaCha20 ilk sırada sunulur, sunucu buna uyar) ve şifrelemesi Otomatik olan VMess sunucularında geçerlidir. TLS, Hysteria2 ve TUIC sunucuları her zaman önce AES-GCM sunar; Shadowsocks ise linkindeki şifrelemeyi kullanır."
+
+msgid "Jan"
+msgstr "Oca"
+
+msgid "Feb"
+msgstr "Şub"
+
+msgid "Mar"
+msgstr "Mar"
+
+msgid "Apr"
+msgstr "Nis"
+
+msgid "May"
+msgstr "May"
+
+msgid "Jun"
+msgstr "Haz"
+
+msgid "Jul"
+msgstr "Tem"
+
+msgid "Aug"
+msgstr "Ağu"
+
+msgid "Sep"
+msgstr "Eyl"
+
+msgid "Oct"
+msgstr "Eki"
+
+msgid "Nov"
+msgstr "Kas"
+
+msgid "Dec"
+msgstr "Ara"

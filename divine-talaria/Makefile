@@ -4,7 +4,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=divine-talaria
-PKG_VERSION:=0.1.0
+PKG_VERSION:=0.2.0
 PKG_RELEASE:=1
 
 PKG_LICENSE:=MIT
@@ -92,6 +92,8 @@ define Package/divine-talaria/install
 	$(INSTALL_BIN) ./files/route.sh $(1)/usr/share/divine-talaria/route.sh
 	$(INSTALL_BIN) ./files/run.sh $(1)/usr/share/divine-talaria/run.sh
 	$(INSTALL_BIN) ./files/watchdog.sh $(1)/usr/share/divine-talaria/watchdog.sh
+	$(INSTALL_DATA) ./files/stats.uc $(1)/usr/share/divine-talaria/stats.uc
+	$(INSTALL_BIN) ./files/stats.sh $(1)/usr/share/divine-talaria/stats.sh
 endef
 
 define Package/divine-talaria/prerm
