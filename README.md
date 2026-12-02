@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo-light.svg" alt="Divine-Talaria VPN" width="480">
+  </picture>
+</p>
+
 # Divine-Talaria VPN
 
 An OpenWrt VPN client built on [shoes](https://github.com/cfal/shoes), a proxy
@@ -11,6 +18,33 @@ This repository is an OpenWrt feed of its own.
 |---|---|
 | [divine-talaria](divine-talaria/) | shoes (unmodified release binary), procd service, UCI → shoes config generator, policy routing, fw4 zone, WAN watchdog |
 | [luci-app-divine-talaria](luci-app-divine-talaria/) | LuCI app: Status, Traffic, Servers, Groups, Rules, Settings, Log, About |
+
+## What Talaria is
+
+Talaria sits on your router and quietly moves the traffic of every device on
+your network to your own server, encrypted and disguised as ordinary web
+traffic. Phones, TVs, consoles and laptops need no app and no settings: they
+just connect to the router's Wi-Fi as before. You add a server by pasting its
+share link, pick which devices go through it, and LuCI shows you what is
+happening: speed, usage over the month, and every live connection.
+
+Under the hood it is [shoes](https://github.com/cfal/shoes), a fast proxy
+written in Rust, taken as it is released; Talaria adds everything around it
+that a router needs: the OpenWrt service, configuration, routing, firewall,
+DNS, a modem watchdog and the web interface.
+
+### Why the name
+
+In Greek myth, the *talaria* are the winged sandals of Hermes, the messenger of
+the gods. With them he crossed any distance and slipped past every gate and
+guard, and the messages he carried always arrived. That is the job of this
+package: to carry your packets across closed doors, quickly and unnoticed.
+
+The name also comes from the engine itself. The proxy Talaria is built on is
+called *shoes*; giving those shoes wings made them talaria. And *Divine* is the
+family it belongs to: like DivineWRT, the
+firmware it was made for, it wears the same crown, here set above the winged
+sandals of a god.
 
 ## Features
 
