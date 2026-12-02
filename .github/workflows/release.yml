@@ -37,7 +37,7 @@ jobs:
           - x86/64
           - ath79/generic
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check the tag against the package versions
         if: startsWith(github.ref, 'refs/tags/')
@@ -66,7 +66,7 @@ jobs:
         id: name
         run: echo "name=pkg-${{ matrix.release }}-$(echo '${{ matrix.target }}' | tr / -)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.name.outputs.name }}
           path: |
@@ -80,9 +80,9 @@ jobs:
     needs: build
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: pkg-*
           path: dist
@@ -96,7 +96,7 @@ jobs:
 
       - name: Keep the packages (manual run)
         if: "!startsWith(github.ref, 'refs/tags/')"
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: packages
           path: dist
