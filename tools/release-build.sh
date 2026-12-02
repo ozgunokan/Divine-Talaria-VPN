@@ -78,6 +78,8 @@ build_one() {
 
 	arch=$(sed -n 's/^CONFIG_TARGET_ARCH_PACKAGES="\(.*\)"/\1/p' .config)
 	log "$rel $target: building for $arch"
+	# packages of an earlier run would otherwise be collected too
+	rm -rf bin/packages/*/talaria
 	for p in divine-talaria luci-app-divine-talaria; do
 		make "package/$p/compile" -j"$(nproc)" V=s > "build-$p.log" 2>&1 ||
 			{ log "$rel $target: $p FAILED"; tail -30 "build-$p.log"; return 1; }
