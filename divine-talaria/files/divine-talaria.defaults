@@ -1,0 +1,23 @@
+#!/bin/sh
+# Divine-Talaria: fw4 zone'u (tun0) ve lan -> talaria yonlendirmesi
+
+uci -q get firewall.talaria >/dev/null && exit 0
+
+TUN=$(uci -q get divine-talaria.tun.device)
+TUN=${TUN:-tun0}
+
+uci -q batch <<-EOF
+	set firewall.talaria=zone
+	set firewall.talaria.name='talaria'
+	add_list firewall.talaria.device='$TUN'
+	set firewall.talaria.input='REJECT'
+	set firewall.talaria.output='ACCEPT'
+	set firewall.talaria.forward='REJECT'
+	set firewall.talaria.mtu_fix='1'
+	set firewall.talaria_fwd=forwarding
+	set firewall.talaria_fwd.src='lan'
+	set firewall.talaria_fwd.dest='talaria'
+	commit firewall
+EOF
+
+exit 0

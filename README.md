@@ -1,0 +1,69 @@
+# Divine-Talaria VPN
+
+An OpenWrt VPN client built on [shoes](https://github.com/cfal/shoes), a proxy
+written in Rust. It carries the traffic of your LAN to your own server through a
+TUN device, with nothing to set up on the devices themselves, and comes with a
+LuCI interface in English and Turkish.
+
+This repository is an OpenWrt feed of its own.
+
+| Package | What it is |
+|---|---|
+| [divine-talaria](divine-talaria/) | shoes (unmodified release binary), procd service, UCI → shoes config generator, policy routing, fw4 zone, WAN watchdog |
+| [luci-app-divine-talaria](luci-app-divine-talaria/) | LuCI app: Status, Traffic, Servers, Groups, Rules, Settings, Log, About |
+
+## Features
+
+- **Protocols** — VLESS, VMess and Trojan over TCP, WebSocket or XHTTP, with TLS
+  or REALITY and XTLS Vision; Shadowsocks (including 2022); Hysteria2 (Salamander,
+  port hopping); TUIC v5. Servers are added by pasting share links.
+- **Modes** — TUN (transparent: the whole LAN, only selected devices, or all but
+  selected devices), a Mixed HTTP + SOCKS5 proxy, or both.
+- **Groups** — several servers as one: the fastest healthy one with failover
+  (url-test), or in turn (round-robin).
+- **Rules** — per domain, IP range and port: through the VPN, direct, or blocked.
+- **DNS** through the tunnel, and optionally the router's own traffic too.
+- **Traffic page** — live connections with device and site names, latency test.
+- **WAN watchdog** — restarts a mobile WAN whose modem dropped its data session
+  while the interface still looks up.
+
+IPv4 only for now.
+
+## Install
+
+Download both `.apk` files for your architecture from
+[Releases](https://github.com/ozgunokan/Divine-Talaria-VPN/releases) and, on the
+router:
+
+```sh
+apk add --allow-untrusted ./divine-talaria-*.apk ./luci-app-divine-talaria-*.apk
+```
+
+Then open **VPN → Divine-Talaria** in LuCI, paste a share link on the Servers
+page and press Connect.
+
+Prebuilt `divine-talaria` packages exist for the architectures shoes publishes
+musl binaries for: aarch64, armv7, mips and x86_64.
+
+## Build
+
+Add the feed to an OpenWrt build tree or SDK:
+
+```
+src-git talaria https://github.com/ozgunokan/Divine-Talaria-VPN.git
+```
+
+```sh
+./scripts/feeds update talaria luci
+./scripts/feeds install -a -p talaria
+make menuconfig    # Network → VPN → divine-talaria, LuCI → Applications → luci-app-divine-talaria
+make package/divine-talaria/compile package/luci-app-divine-talaria/compile
+```
+
+`tools/` holds helpers for working without a build tree: `i18n-scan.py` collects
+the translatable strings and checks the `.po` files, `po2lmo.py` compiles a
+`.po` into LuCI's `.lmo`.
+
+## License
+
+MIT, see [LICENSE](LICENSE). shoes is by cfal, also under the MIT license.

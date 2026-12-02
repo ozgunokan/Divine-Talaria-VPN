@@ -1,0 +1,8 @@
+# First hand-made test (phase 0): holds a real server and credentials.
+talaria-faz0/
+
+# Generated translation catalogs
+*.lmo
+
+# Built packages (attach them to a GitHub release instead)
+dist/

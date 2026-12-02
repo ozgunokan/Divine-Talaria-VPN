@@ -1,0 +1,1231 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "\"Directly\" means over your own WAN connection, outside the tunnel. On a line whose data only works through the tunnel, direct traffic will not get anywhere."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "%d MB free of %d MB"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "%d servers added, %d skipped."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "%dd %dh %dm"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "%dh %dm"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "%dm %ds"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "%ds"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "%s is not answering, check %d"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "0.0.0.0 for all interfaces; 192.168.1.1 for the LAN only."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "A VPN client built on shoes: carries LAN traffic to your server through a TUN device."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "A domain matches itself and all its subdomains: example.com also covers www.example.com."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "A mobile modem can lose its data session while the interface still looks up. Every 30 seconds the watchdog checks the WAN: the modem's own session state (QMI modems), and whether packets still arrive. When the line is dead it restarts the WAN interface — after 1 minute for a dropped modem session, after 2 minutes for a silent line. Repeated restarts wait longer each time, up to 30 minutes. It runs even while the tunnel is off."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "A rule with neither domains nor IP addresses is ignored."
+msgstr ""
+
+#: menu
+msgid "About"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "Action"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Add"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Add a server by pasting its share link; use Connect to switch to it."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Add config"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "Add group"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "Add rule"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "Add servers on the Servers page first."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Address"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Advanced"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "All except selected devices"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "All except selected devices (%d)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "An OpenWrt VPN client built on shoes, a proxy written in Rust. It carries the traffic of your LAN devices to your own server through a TUN device, with nothing to set up on the devices themselves."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Besides the LAN devices, also the router itself: the package manager, time sync, update checks. Turn it on when the line only works through the tunnel. shoes' own connection to the server keeps using the WAN, so the tunnel does not loop into itself. TUN mode only."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Both"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Cancel"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Captured devices"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Close"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Close all"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Close every open connection? Apps reconnect on their own."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Connect"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "Connect to a group instead of a single server and the tunnel survives one server going down. Groups are connected to from the Status page or with the Connect button here."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Connected"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Connected right now"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "Connected to %s."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "Connecting…"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Connection"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Connections"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Core"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Could not add: %s"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Could not close: %s"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "Could not connect: %s"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Could not delete: %s"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "Could not disconnect: %s"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Could not save: %s"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Could not test: %s"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "Credits"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "DNS"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "DNS: the router's queries go through the tunnel to DNS over TCP, TLS or HTTPS."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "Decide per site or address whether traffic goes through the VPN, goes out directly, or is blocked. Rules are checked top to bottom and the first match wins; drag them to reorder."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "Defaults"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Delete"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Delete the server \"%s\"?"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Destination"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Device"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Devices"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Disconnect"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "Disconnected."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "Disconnecting…"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js menu
+msgid "Divine-Talaria"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Divine-Talaria settings"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "Domain rules can only read the site name from TCP connections (TLS SNI, HTTP Host). Browsers often use QUIC (UDP 443) instead, which domain rules cannot see. With this on, QUIC is refused and browsers fall back to TCP at once, so domain rules apply to them."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "Domains"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Download traffic"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Duration"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Each TCP flow uses four times this much memory. 32768 is meant for low-memory routers."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Each server is asked for a test page through its own connection."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Edit"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Edit server"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Empty: no authentication."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Empty: the server address is used."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "Enabled"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Encryption"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Endpoint"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Fastest, with failover: new connections use %s."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "Fastest: every member is tested regularly through its own server and new connections use the quickest healthy one; a member that stops answering is skipped. In turn: connections are spread over all members, with no health check."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Filter: site, IP or device"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "Firmware"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Flow"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "General"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "Group"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js menu
+msgid "Groups"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Host header"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "How often the members are tested; also the longest time a dead server can keep being used."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "IP addresses"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "IPv4 address or range (192.168.1.50, 192.168.1.64/26). Give the device a static DHCP lease so its address does not change."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "IPv4 addresses or ranges, e.g. 203.0.113.7 or 203.0.113.0/24."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "IPv4 only for now."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "If empty, TLS uses the address. Required for REALITY."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "If you change it, update the device of the \"talaria\" zone under Network → Firewall too, or LAN traffic is dropped."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "In turn: connections are spread over all servers."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\logs.js
+msgid "Jump to the end"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "Kernel"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "LAN interface"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Last error:"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Latency"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Leave alone — ISP DNS"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Leave these alone unless you know why."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\logs.js
+msgid "Level"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "License"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Listen address"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\logs.js menu
+msgid "Log"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Member of the active group"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Memory"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "Mixed (HTTP + SOCKS5)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Mixed proxy (HTTP + SOCKS5)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Mixed — HTTP/SOCKS5 proxy only"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Mode"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Modem data session"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "Modes: TUN (transparent, whole LAN or selected devices), Mixed HTTP + SOCKS5 proxy, or both at once."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "Must start with http:// or https://"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Must start with tcp://, tls:// or https:// (UDP does not go through the tunnel)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Name"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Network and system"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "No connections match this filter."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\logs.js
+msgid "No entries match these filters."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "No open connections right now."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "No servers yet. Paste a config to get started."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "No servers — add one on the Servers page"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "None"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "Not connected"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "Not running"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Number of shoes worker threads; do not exceed the number of CPU cores."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Only if the server uses Salamander; empty: off."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Only selected devices"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "Only selected devices (%d)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Open connections"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Open the Status page"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Open the log"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "Optional. Only connections to these destination ports match, e.g. 443 or 8000-9000."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Packet mark (fwmark)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Password"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Paste one or more share links, one per line."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Path"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Port"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Port hopping"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "Ports"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Ports to hop between, e.g. 443,20000-30000; empty: off."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "Project"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Protocol"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Protocol: %s. To change it, paste a new link instead."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "Protocol: VLESS over TCP, with TLS, REALITY or no encryption; XTLS Vision flow."
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "REALITY needs a public key"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "REALITY public key"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "REALITY short ID"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\logs.js
+msgid "Read from the system log (logread); cleared when the router restarts. Over SSH:"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Read site names"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Read the site name from each new connection (TLS SNI, HTTP Host). The Traffic page shows names instead of bare addresses, and domain rules need it. Apps where the server speaks first (SSH, mail) can wait up to 0.3 seconds longer to connect."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "Refuse QUIC"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "Releases"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "Removing the routing rules"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "Report a problem"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "Requested through each member to measure it. Any HTTP answer counts as healthy. An IP address avoids depending on DNS."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Restarted the WAN %d times, last at %s: %s"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Restarted the WAN once, at %s: %s"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Route the router's own traffic through the tunnel"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Router's own traffic"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Routing table"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "Rule"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js menu
+msgid "Rules"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "SNI"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "SNI (server name)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Salamander obfuscation password"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Save"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Save & Apply re-establishes the connection with the new settings if it is on."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "Save the group first."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Saved."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Saved. This server is in use, so the connection is being re-established."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Security"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Select a server first."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Server"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "Server groups"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Server in use"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js menu
+msgid "Servers"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "Servers are added by pasting share links; the service survives reboots and reconnects when the WAN comes back."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Servers in use"
+msgstr ""
+
+#: menu
+msgid "Settings"
+msgstr ""
+
+#: divine-talaria\files\links.uc
+msgid "Shadowsocks plugins are not supported"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "Shadowsocks runs without TLS"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Showing the newest %d of %d connections."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Shown on the Log page. debug writes a line for every connection; turn it on only while hunting a problem."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Skip certificate verification"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\logs.js
+msgid "Source"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "Source code"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Start on boot"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "Starting shoes and setting up routing"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "Starting…"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js menu
+msgid "Status"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "Strategy"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Supported: VLESS, VMess and Trojan over TCP, WebSocket or XHTTP, with TLS or REALITY; Shadowsocks (including 2022); Hysteria2; TUIC v5. Not supported: gRPC, legacy VMess (alterId), Shadowsocks plugins. fp (browser fingerprint) is ignored."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "Switch to a faster member only when it is at least this much quicker, so the choice does not flap."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Switch to this server"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "TCP buffer size (bytes)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "TCP memory limit (bytes)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "TUN + Mixed"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "TUN MTU"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "TUN address"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "TUN device"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "TUN device name"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "TUN — transparent, all traffic (recommended)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "TUN: traffic from LAN devices goes through the tunnel transparently; nothing to set up on the devices. Mixed: the router opens an HTTP + SOCKS5 proxy, and only apps configured to use it go through the tunnel."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "Target"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "Test address"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "Test interval (seconds)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Test latency"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Testing latency…"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "The group in use cannot be deleted; disconnect first."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "The interface LAN clients arrive on; usually the bridge (br-lan)."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "The interface looks up, but the modem's data session has dropped. Restart the WAN interface under Network → Interfaces."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "The tunnel is not running, so there is no traffic to show."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "The tunnel itself is shoes by cfal, used unmodified under the MIT license:"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "There is nothing to add."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Through the tunnel (recommended)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Through the tunnel: the router's (dnsmasq) upstream queries enter the tunnel and shoes asks the servers below over it, so your ISP does not see them. Recommended in TUN mode. Note: devices outside the tunnel also get their DNS through it."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "Tolerance (ms)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Total TCP buffer budget; caps the number of concurrent flows (32 MiB / (4 × 32 KiB) = 256 flows). Empty: unlimited."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js menu
+msgid "Traffic"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "Traffic matching no rule"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "Transport"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Tunnel DNS servers"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "UDP relay mode"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "UUID"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Upload traffic"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "Uptime"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Used only in Mixed or Both mode."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Username"
+msgstr ""
+
+#: menu
+msgid "VPN"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "Versions"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "Via"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "WAN"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "WAN watchdog"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "What is going through the tunnel right now. Site names are read from the connection itself (TLS SNI or HTTP Host); where there is none, the address is shown."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "What it supports today"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Which devices use the tunnel"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "Whole LAN"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Whole LAN (default)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Whole LAN: every device. Only selected: just the devices listed below (new devices stay outside the tunnel). All except selected: everyone but the listed devices (e.g. keep a smart TV or a game console out)."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "Worker threads"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "XHTTP mode"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\logs.js
+msgid "all"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "allowInsecure=1. Must be ticked when the SNI belongs to another site (e.g. chatgpt.com), otherwise the certificate does not match and the connection fails."
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "already added"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "automatic"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "block"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "connected"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\about.js
+msgid "development build"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "direct"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "direct (ISP)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "directly (bypass the VPN)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "e.g. Bank"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "e.g. Fastest"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\logs.js
+msgid "errors only"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\logs.js
+msgid "everything (incl. debug)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "fastest, with failover (url-test)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "goes out directly"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "goes through the VPN"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "group of %d"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "h3 belongs to QUIC: it is used by Hysteria2 and TUIC, and dropped over TCP."
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\logs.js
+msgid "hide the per-minute resource lines"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\groups.js
+msgid "in turn (round-robin)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\logs.js
+msgid "info and above"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "invalid connection id"
+msgstr ""
+
+#: divine-talaria\files\links.uc
+msgid "invalid link"
+msgstr ""
+
+#: divine-talaria\files\links.uc
+msgid "invalid vmess link"
+msgstr ""
+
+#: divine-talaria\files\links.uc
+msgid "legacy VMess (alterId) is not supported"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\servers.js
+msgid "native (default)"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\traffic.js
+msgid "no answer"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\talaria.js
+msgid "no connection after 25 seconds; see the Log page"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "no default route — WAN is down"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "no server selected"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "off"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "on"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "on, but not active: the WAN device is unknown"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "restarting %s"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "security must be tls, reality or none"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "select a server first"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "server not found"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\logs.js
+msgid "service"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "shoes log level"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "starting"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\settings.js
+msgid "tcp://, tls:// or https:// addresses, tried in order."
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "the UUID is invalid"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "the address is empty"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "the group has no servers"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "the password is empty"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "the port must be between 1 and 65535"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "the server in use cannot be deleted; disconnect first"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "the tunnel is not running"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "the tunnel will not come up by itself after a reboot"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\rules.js
+msgid "through the VPN"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "through the tunnel"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "through the tunnel, once connected"
+msgstr ""
+
+#: divine-talaria\files\links.uc
+msgid "unsupported Hysteria2 obfuscation"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "unsupported Shadowsocks cipher"
+msgstr ""
+
+#: divine-talaria\files\links.uc luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "unsupported VMess cipher"
+msgstr ""
+
+#: divine-talaria\files\links.uc luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "unsupported link type"
+msgstr ""
+
+#: divine-talaria\files\links.uc
+msgid "unsupported security (tls, reality or none)"
+msgstr ""
+
+#: divine-talaria\files\links.uc luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "unsupported transport (tcp, ws and xhttp are supported)"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "vision needs TLS or REALITY"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "vision needs VLESS"
+msgstr ""
+
+#: luci-app-divine-talaria\root\usr\share\rpcd\ucode\divine-talaria.uc
+msgid "vision needs the tcp transport"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "waiting for the WAN to come up"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\logs.js
+msgid "warnings and errors"
+msgstr ""
+
+#: luci-app-divine-talaria\htdocs\luci-static\resources\view\divine-talaria\status.js
+msgid "watching %s"
+msgstr ""
+

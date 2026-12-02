@@ -1,0 +1,922 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "%d MB free of %d MB"
+msgstr "%d MB boş / %d MB"
+
+msgid "%d servers added, %d skipped."
+msgstr "%d sunucu eklendi, %d atlandı."
+
+msgid "%dd %dh %dm"
+msgstr "%dg %dsa %ddk"
+
+msgid "%dh %dm"
+msgstr "%dsa %ddk"
+
+msgid "%dm %ds"
+msgstr "%ddk %dsn"
+
+msgid "%ds"
+msgstr "%dsn"
+
+msgid "0.0.0.0 for all interfaces; 192.168.1.1 for the LAN only."
+msgstr "0.0.0.0 tüm arayüzler; sadece LAN için 192.168.1.1."
+
+msgid "A VPN client built on shoes: carries LAN traffic to your server through a TUN device."
+msgstr "shoes tabanlı VPN istemcisi: LAN trafiğini bir TUN cihazı üzerinden sunucunuza taşır."
+
+msgid "About"
+msgstr "Hakkında"
+
+msgid "Add"
+msgstr "Ekle"
+
+msgid "Add a server by pasting its share link; use Connect to switch to it."
+msgstr "Paylaşım linkini yapıştırarak sunucu ekleyin; Bağlan ile o sunucuya geçin."
+
+msgid "Add config"
+msgstr "Config ekle"
+
+msgid "Address"
+msgstr "Adres"
+
+msgid "Advanced"
+msgstr "Gelişmiş"
+
+msgid "All except selected devices"
+msgstr "Seçili cihazlar hariç"
+
+msgid "All except selected devices (%d)"
+msgstr "Seçili cihazlar hariç (%d)"
+
+msgid "An OpenWrt VPN client built on shoes, a proxy written in Rust. It carries the traffic of your LAN devices to your own server through a TUN device, with nothing to set up on the devices themselves."
+msgstr "Rust ile yazılmış bir proxy olan shoes üzerine kurulu, OpenWrt için bir VPN istemcisi. LAN cihazlarınızın trafiğini bir TUN cihazı üzerinden kendi sunucunuza taşır; cihazların kendisinde hiçbir ayar gerekmez."
+
+msgid "Both"
+msgstr "İkisi birden"
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Captured devices"
+msgstr "Yakalanan cihazlar"
+
+msgid "Connect"
+msgstr "Bağlan"
+
+msgid "Connected"
+msgstr "Bağlı"
+
+msgid "Connected right now"
+msgstr "Şu an bağlı"
+
+msgid "Connected to %s."
+msgstr "%s sunucusuna bağlandı."
+
+msgid "Connecting…"
+msgstr "Bağlanıyor…"
+
+msgid "Connection"
+msgstr "Bağlantı"
+
+msgid "Core"
+msgstr "Çekirdek"
+
+msgid "Could not add: %s"
+msgstr "Eklenemedi: %s"
+
+msgid "Could not connect: %s"
+msgstr "Bağlanamadı: %s"
+
+msgid "Could not delete: %s"
+msgstr "Silinemedi: %s"
+
+msgid "Could not disconnect: %s"
+msgstr "Bağlantı kesilemedi: %s"
+
+msgid "Could not save: %s"
+msgstr "Kaydedilemedi: %s"
+
+msgid "Credits"
+msgstr "Emeği geçenler"
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "DNS: the router's queries go through the tunnel to DNS over TCP, TLS or HTTPS."
+msgstr "DNS: router'ın sorguları tünelden TCP, TLS veya HTTPS üzerinden DNS'e gider."
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Delete the server \"%s\"?"
+msgstr "\"%s\" sunucusu silinsin mi?"
+
+msgid "Device"
+msgstr "Cihaz"
+
+msgid "Devices"
+msgstr "Cihazlar"
+
+msgid "Disconnect"
+msgstr "Bağlantıyı kes"
+
+msgid "Disconnected."
+msgstr "Bağlantı kesildi."
+
+msgid "Disconnecting…"
+msgstr "Bağlantı kesiliyor…"
+
+msgid "Divine-Talaria"
+msgstr "Divine-Talaria"
+
+msgid "Divine-Talaria settings"
+msgstr "Divine-Talaria ayarları"
+
+msgid "Download traffic"
+msgstr "İndirme trafiği"
+
+msgid "Each TCP flow uses four times this much memory. 32768 is meant for low-memory routers."
+msgstr "Her TCP akışı bunun dört katı bellek kullanır. 32768 düşük bellekli router'lar içindir."
+
+msgid "Edit"
+msgstr "Düzenle"
+
+msgid "Edit server"
+msgstr "Sunucuyu düzenle"
+
+msgid "Empty: no authentication."
+msgstr "Boş: kimlik doğrulama yok."
+
+msgid "Endpoint"
+msgstr "Uç nokta"
+
+msgid "Firmware"
+msgstr "Yazılım"
+
+msgid "Flow"
+msgstr "Flow"
+
+msgid "General"
+msgstr "Genel"
+
+msgid "IPv4 address or range (192.168.1.50, 192.168.1.64/26). Give the device a static DHCP lease so its address does not change."
+msgstr "IPv4 adresi veya aralık (192.168.1.50, 192.168.1.64/26). Cihazın adresi değişmesin diye DHCP'de sabit kira verin."
+
+msgid "IPv4 only for now."
+msgstr "Şimdilik sadece IPv4."
+
+msgid "If empty, TLS uses the address. Required for REALITY."
+msgstr "Boş bırakılırsa TLS'te adres kullanılır. REALITY'de zorunlu."
+
+msgid "If you change it, update the device of the \"talaria\" zone under Network → Firewall too, or LAN traffic is dropped."
+msgstr "Değiştirirseniz Ağ → Güvenlik Duvarı altındaki \"talaria\" bölgesinin cihazını da güncelleyin, yoksa LAN trafiği düşer."
+
+msgid "Jump to the end"
+msgstr "Sona git"
+
+msgid "Kernel"
+msgstr "Çekirdek (Linux)"
+
+msgid "LAN interface"
+msgstr "LAN arayüzü"
+
+msgid "Last error:"
+msgstr "Son hata:"
+
+msgid "Leave alone — ISP DNS"
+msgstr "Dokunma — operatör DNS'i"
+
+msgid "Leave these alone unless you know why."
+msgstr "Ne yaptığınızdan emin değilseniz değiştirmeyin."
+
+msgid "Level"
+msgstr "Seviye"
+
+msgid "License"
+msgstr "Lisans"
+
+msgid "Listen address"
+msgstr "Dinleme adresi"
+
+msgid "Log"
+msgstr "Kayıt"
+
+msgid "Memory"
+msgstr "Bellek"
+
+msgid "Mixed (HTTP + SOCKS5)"
+msgstr "Mixed (HTTP + SOCKS5)"
+
+msgid "Mixed proxy (HTTP + SOCKS5)"
+msgstr "Mixed proxy (HTTP + SOCKS5)"
+
+msgid "Mixed — HTTP/SOCKS5 proxy only"
+msgstr "Mixed — sadece HTTP/SOCKS5 proxy"
+
+msgid "Mode"
+msgstr "Mod"
+
+msgid "Modem data session"
+msgstr "Modem veri oturumu"
+
+msgid "Modes: TUN (transparent, whole LAN or selected devices), Mixed HTTP + SOCKS5 proxy, or both at once."
+msgstr "Modlar: TUN (şeffaf, tüm LAN veya seçili cihazlar), Mixed HTTP + SOCKS5 proxy ya da ikisi birden."
+
+msgid "Must start with tcp://, tls:// or https:// (UDP does not go through the tunnel)"
+msgstr "tcp://, tls:// veya https:// ile başlamalı (UDP tünelden geçmez)"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Network and system"
+msgstr "Ağ ve sistem"
+
+msgid "No entries match these filters."
+msgstr "Bu filtrelere uyan kayıt yok."
+
+msgid "No servers yet. Paste a config to get started."
+msgstr "Henüz sunucu yok. Başlamak için bir config yapıştırın."
+
+msgid "No servers — add one on the Servers page"
+msgstr "Sunucu yok — Sunucular sayfasından ekleyin"
+
+msgid "None"
+msgstr "Yok"
+
+msgid "Not connected"
+msgstr "Bağlı değil"
+
+msgid "Not running"
+msgstr "Çalışmıyor"
+
+msgid "Number of shoes worker threads; do not exceed the number of CPU cores."
+msgstr "shoes iş parçacığı sayısı; işlemci çekirdek sayısını aşmayın."
+
+msgid "Only selected devices"
+msgstr "Sadece seçili cihazlar"
+
+msgid "Only selected devices (%d)"
+msgstr "Sadece seçili cihazlar (%d)"
+
+msgid "Open the log"
+msgstr "Kaydı aç"
+
+msgid "Packet mark (fwmark)"
+msgstr "Paket işareti (fwmark)"
+
+msgid "Password"
+msgstr "Parola"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Project"
+msgstr "Proje"
+
+msgid "Protocol: VLESS over TCP, with TLS, REALITY or no encryption; XTLS Vision flow."
+msgstr "Protokol: TCP üzerinde VLESS; TLS, REALITY veya şifresiz; XTLS Vision flow."
+
+msgid "REALITY needs a public key"
+msgstr "REALITY için public key gerekli"
+
+msgid "REALITY public key"
+msgstr "REALITY public key"
+
+msgid "REALITY short ID"
+msgstr "REALITY short ID"
+
+msgid "Read from the system log (logread); cleared when the router restarts. Over SSH:"
+msgstr "Sistem kaydından (logread) okunur; router yeniden başlayınca silinir. SSH'den:"
+
+msgid "Releases"
+msgstr "Sürümler"
+
+msgid "Removing the routing rules"
+msgstr "Yönlendirme kuralları kaldırılıyor"
+
+msgid "Report a problem"
+msgstr "Sorun bildir"
+
+msgid "Routing table"
+msgstr "Yönlendirme tablosu"
+
+msgid "SNI"
+msgstr "SNI"
+
+msgid "SNI (server name)"
+msgstr "SNI (sunucu adı)"
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Save & Apply re-establishes the connection with the new settings if it is on."
+msgstr "Kaydet & Uygula, bağlantı açıksa onu yeni ayarlarla yeniden kurar."
+
+msgid "Saved."
+msgstr "Kaydedildi."
+
+msgid "Saved. This server is in use, so the connection is being re-established."
+msgstr "Kaydedildi. Bu sunucu kullanımda olduğu için bağlantı yeniden kuruluyor."
+
+msgid "Security"
+msgstr "Güvenlik"
+
+msgid "Select a server first."
+msgstr "Önce bir sunucu seçin."
+
+msgid "Server"
+msgstr "Sunucu"
+
+msgid "Servers"
+msgstr "Sunucular"
+
+msgid "Servers are added by pasting share links; the service survives reboots and reconnects when the WAN comes back."
+msgstr "Sunucular paylaşım linki yapıştırılarak eklenir; servis yeniden başlatmalardan sonra kendiliğinden açılır ve WAN geri geldiğinde yeniden bağlanır."
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Shown on the Log page. debug writes a line for every connection; turn it on only while hunting a problem."
+msgstr "Kayıt sayfasında görünür. debug her bağlantı için satır yazar; sadece sorun ararken açın."
+
+msgid "Skip certificate verification"
+msgstr "Sertifika doğrulamasını atla"
+
+msgid "Source"
+msgstr "Kaynak"
+
+msgid "Source code"
+msgstr "Kaynak kod"
+
+msgid "Start on boot"
+msgstr "Açılışta başlat"
+
+msgid "Starting shoes and setting up routing"
+msgstr "shoes başlatılıyor ve yönlendirme kuruluyor"
+
+msgid "Starting…"
+msgstr "Başlatılıyor…"
+
+msgid "Status"
+msgstr "Durum"
+
+msgid "Switch to this server"
+msgstr "Bu sunucuya geç"
+
+msgid "TCP buffer size (bytes)"
+msgstr "TCP tampon boyutu (bayt)"
+
+msgid "TCP memory limit (bytes)"
+msgstr "TCP bellek sınırı (bayt)"
+
+msgid "TUN + Mixed"
+msgstr "TUN + Mixed"
+
+msgid "TUN MTU"
+msgstr "TUN MTU"
+
+msgid "TUN address"
+msgstr "TUN adresi"
+
+msgid "TUN device"
+msgstr "TUN cihazı"
+
+msgid "TUN device name"
+msgstr "TUN cihaz adı"
+
+msgid "TUN — transparent, all traffic (recommended)"
+msgstr "TUN — şeffaf, tüm trafik (önerilen)"
+
+msgid "TUN: traffic from LAN devices goes through the tunnel transparently; nothing to set up on the devices. Mixed: the router opens an HTTP + SOCKS5 proxy, and only apps configured to use it go through the tunnel."
+msgstr "TUN: LAN cihazlarının trafiği şeffaf olarak tünelden geçer; cihazlarda ayar gerekmez. Mixed: router bir HTTP + SOCKS5 proxy açar, sadece onu kullanacak şekilde ayarlanan uygulamalar tünele girer."
+
+msgid "Target"
+msgstr "Hedef platform"
+
+msgid "The interface LAN clients arrive on; usually the bridge (br-lan)."
+msgstr "LAN istemcilerinin geldiği arayüz; genelde köprü (br-lan)."
+
+msgid "The interface looks up, but the modem's data session has dropped. Restart the WAN interface under Network → Interfaces."
+msgstr "Arayüz açık görünüyor ama modemin veri oturumu düşmüş. Ağ → Arayüzler altından WAN arayüzünü yeniden başlatın."
+
+msgid "The tunnel itself is shoes by cfal, used unmodified under the MIT license:"
+msgstr "Tünelin kendisi cfal'ın shoes projesidir; MIT lisansıyla, değiştirilmeden kullanılır:"
+
+msgid "There is nothing to add."
+msgstr "Eklenecek bir şey yok."
+
+msgid "Through the tunnel (recommended)"
+msgstr "Tünelden (önerilen)"
+
+msgid "Through the tunnel: the router's (dnsmasq) upstream queries enter the tunnel and shoes asks the servers below over it, so your ISP does not see them. Recommended in TUN mode. Note: devices outside the tunnel also get their DNS through it."
+msgstr "Tünelden: router'ın (dnsmasq) dış DNS sorguları tünele girer ve shoes bunları tünel üzerinden aşağıdaki sunuculara sorar; operatörünüz sorguları görmez. TUN modunda önerilen budur. Not: tünel dışındaki cihazların DNS'i de tünelden gider."
+
+msgid "Total TCP buffer budget; caps the number of concurrent flows (32 MiB / (4 × 32 KiB) = 256 flows). Empty: unlimited."
+msgstr "Toplam TCP tampon bütçesi; eşzamanlı akış sayısını sınırlar (32 MiB / (4 × 32 KiB) = 256 akış). Boş: sınırsız."
+
+msgid "Transport"
+msgstr "Aktarım"
+
+msgid "Tunnel DNS servers"
+msgstr "Tünel DNS sunucuları"
+
+msgid "UUID"
+msgstr "UUID"
+
+msgid "Upload traffic"
+msgstr "Yükleme trafiği"
+
+msgid "Uptime"
+msgstr "Çalışma süresi"
+
+msgid "Used only in Mixed or Both mode."
+msgstr "Sadece Mixed veya İkisi birden modunda kullanılır."
+
+msgid "Username"
+msgstr "Kullanıcı adı"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Versions"
+msgstr "Sürümler"
+
+msgid "WAN"
+msgstr "WAN"
+
+msgid "What it supports today"
+msgstr "Bugün neleri destekliyor"
+
+msgid "Which devices use the tunnel"
+msgstr "Hangi cihazlar tünele girsin"
+
+msgid "Whole LAN"
+msgstr "Tüm LAN"
+
+msgid "Whole LAN (default)"
+msgstr "Tüm LAN (varsayılan)"
+
+msgid "Whole LAN: every device. Only selected: just the devices listed below (new devices stay outside the tunnel). All except selected: everyone but the listed devices (e.g. keep a smart TV or a game console out)."
+msgstr "Tüm LAN: her cihaz. Sadece seçililer: yalnızca aşağıdaki listedekiler (yeni cihazlar tünel dışında kalır). Seçililer hariç: listedekiler dışındaki herkes (ör. akıllı TV veya oyun konsolu dışarıda kalsın)."
+
+msgid "Worker threads"
+msgstr "İş parçacığı sayısı"
+
+msgid "all"
+msgstr "hepsi"
+
+msgid "allowInsecure=1. Must be ticked when the SNI belongs to another site (e.g. chatgpt.com), otherwise the certificate does not match and the connection fails."
+msgstr "allowInsecure=1. SNI başka bir siteye aitse (ör. chatgpt.com) işaretli olmalı, yoksa sertifika uyuşmaz ve bağlantı kurulamaz."
+
+msgid "already added"
+msgstr "zaten ekli"
+
+msgid "connected"
+msgstr "bağlı"
+
+msgid "development build"
+msgstr "geliştirme sürümü"
+
+msgid "direct (ISP)"
+msgstr "doğrudan (operatör)"
+
+msgid "errors only"
+msgstr "sadece hata"
+
+msgid "everything (incl. debug)"
+msgstr "hepsi (debug dahil)"
+
+msgid "hide the per-minute resource lines"
+msgstr "dakikalık kaynak satırlarını gizle"
+
+msgid "info and above"
+msgstr "info ve üstü"
+
+msgid "no connection after 25 seconds; see the Log page"
+msgstr "25 saniyede bağlantı kurulamadı; Kayıt sayfasına bakın"
+
+msgid "no default route — WAN is down"
+msgstr "varsayılan rota yok — WAN kapalı"
+
+msgid "no server selected"
+msgstr "seçili sunucu yok"
+
+msgid "off"
+msgstr "kapalı"
+
+msgid "on"
+msgstr "açık"
+
+msgid "security must be tls, reality or none"
+msgstr "güvenlik tls, reality veya none olmalı"
+
+msgid "select a server first"
+msgstr "önce bir sunucu seçin"
+
+msgid "server not found"
+msgstr "sunucu bulunamadı"
+
+msgid "service"
+msgstr "servis"
+
+msgid "shoes log level"
+msgstr "shoes kayıt seviyesi"
+
+msgid "tcp://, tls:// or https:// addresses, tried in order."
+msgstr "tcp://, tls:// veya https:// adresleri; sırayla denenir."
+
+msgid "the UUID is invalid"
+msgstr "UUID geçersiz"
+
+msgid "the address is empty"
+msgstr "adres boş"
+
+msgid "the port must be between 1 and 65535"
+msgstr "port 1 ile 65535 arasında olmalı"
+
+msgid "the server in use cannot be deleted; disconnect first"
+msgstr "kullanımdaki sunucu silinemez; önce bağlantıyı kesin"
+
+msgid "the tunnel will not come up by itself after a reboot"
+msgstr "router yeniden başlayınca tünel kendiliğinden açılmaz"
+
+msgid "through the tunnel"
+msgstr "tünelden"
+
+msgid "vision needs TLS or REALITY"
+msgstr "vision için TLS veya REALITY gerekli"
+
+msgid "warnings and errors"
+msgstr "uyarı ve hata"
+
+msgid "\"Directly\" means over your own WAN connection, outside the tunnel. On a line whose data only works through the tunnel, direct traffic will not get anywhere."
+msgstr "\"Doğrudan\", tünelin dışında, kendi WAN bağlantınız üzerinden demektir. Verisi sadece tünelden çalışan bir hatta doğrudan trafik hiçbir yere ulaşamaz."
+
+msgid "A domain matches itself and all its subdomains: example.com also covers www.example.com."
+msgstr "Bir alan adı kendisini ve tüm alt alan adlarını kapsar: example.com, www.example.com'u da kapsar."
+
+msgid "A rule with neither domains nor IP addresses is ignored."
+msgstr "Ne alan adı ne de IP adresi olan bir kural yok sayılır."
+
+msgid "Action"
+msgstr "Eylem"
+
+msgid "Add group"
+msgstr "Grup ekle"
+
+msgid "Add rule"
+msgstr "Kural ekle"
+
+msgid "Add servers on the Servers page first."
+msgstr "Önce Sunucular sayfasından sunucu ekleyin."
+
+msgid "Connect to a group instead of a single server and the tunnel survives one server going down. Groups are connected to from the Status page or with the Connect button here."
+msgstr "Tek bir sunucu yerine bir gruba bağlanırsanız, sunuculardan biri çökse de tünel ayakta kalır. Gruplara Durum sayfasından ya da buradaki Bağlan düğmesiyle bağlanılır."
+
+msgid "Decide per site or address whether traffic goes through the VPN, goes out directly, or is blocked. Rules are checked top to bottom and the first match wins; drag them to reorder."
+msgstr "Site veya adres bazında trafiğin VPN'den mi geçeceğine, doğrudan mı çıkacağına ya da engelleneceğine karar verin. Kurallar yukarıdan aşağıya denenir ve ilk eşleşen kazanır; sırayı değiştirmek için sürükleyin."
+
+msgid "Defaults"
+msgstr "Varsayılanlar"
+
+msgid "Domain rules can only read the site name from TCP connections (TLS SNI, HTTP Host). Browsers often use QUIC (UDP 443) instead, which domain rules cannot see. With this on, QUIC is refused and browsers fall back to TCP at once, so domain rules apply to them."
+msgstr "Alan adı kuralları site adını sadece TCP bağlantılarından okuyabilir (TLS SNI, HTTP Host). Tarayıcılar ise çoğu zaman bunun yerine QUIC (UDP 443) kullanır ve alan adı kuralları onu göremez. Bu açıkken QUIC reddedilir, tarayıcılar hemen TCP'ye geçer ve alan adı kuralları onlara da uygulanır."
+
+msgid "Domains"
+msgstr "Alan adları"
+
+msgid "Enabled"
+msgstr "Etkin"
+
+msgid "Fastest: every member is tested regularly through its own server and new connections use the quickest healthy one; a member that stops answering is skipped. In turn: connections are spread over all members, with no health check."
+msgstr "En hızlı: her üye kendi sunucusu üzerinden düzenli olarak test edilir ve yeni bağlantılar en hızlı sağlıklı üyeyi kullanır; yanıt vermeyen üye atlanır. Sırayla: bağlantılar tüm üyelere dağıtılır, sağlık kontrolü yapılmaz."
+
+msgid "Groups"
+msgstr "Gruplar"
+
+msgid "How often the members are tested; also the longest time a dead server can keep being used."
+msgstr "Üyelerin ne sıklıkla test edileceği; ölmüş bir sunucunun en fazla ne kadar süre kullanılmaya devam edebileceği de budur."
+
+msgid "IP addresses"
+msgstr "IP adresleri"
+
+msgid "IPv4 addresses or ranges, e.g. 203.0.113.7 or 203.0.113.0/24."
+msgstr "IPv4 adresleri veya aralıkları, ör. 203.0.113.7 ya da 203.0.113.0/24."
+
+msgid "Member of the active group"
+msgstr "Aktif grubun üyesi"
+
+msgid "Must start with http:// or https://"
+msgstr "http:// veya https:// ile başlamalı"
+
+msgid "Optional. Only connections to these destination ports match, e.g. 443 or 8000-9000."
+msgstr "İsteğe bağlı. Sadece bu hedef portlara giden bağlantılar eşleşir, ör. 443 ya da 8000-9000."
+
+msgid "Ports"
+msgstr "Portlar"
+
+msgid "Refuse QUIC"
+msgstr "QUIC'i reddet"
+
+msgid "Requested through each member to measure it. Any HTTP answer counts as healthy. An IP address avoids depending on DNS."
+msgstr "Ölçmek için her üye üzerinden istenir. Herhangi bir HTTP yanıtı sağlıklı sayılır. IP adresi kullanmak DNS'e bağımlılığı ortadan kaldırır."
+
+msgid "Rules"
+msgstr "Kurallar"
+
+msgid "Save the group first."
+msgstr "Önce grubu kaydedin."
+
+msgid "Server groups"
+msgstr "Sunucu grupları"
+
+msgid "Strategy"
+msgstr "Strateji"
+
+msgid "Switch to a faster member only when it is at least this much quicker, so the choice does not flap."
+msgstr "Daha hızlı bir üyeye sadece en az bu kadar hızlıysa geçilir; böylece seçim sürekli gidip gelmez."
+
+msgid "Test address"
+msgstr "Test adresi"
+
+msgid "Test interval (seconds)"
+msgstr "Test aralığı (saniye)"
+
+msgid "The group in use cannot be deleted; disconnect first."
+msgstr "Kullanımdaki grup silinemez; önce bağlantıyı kesin."
+
+msgid "Tolerance (ms)"
+msgstr "Tolerans (ms)"
+
+msgid "Traffic matching no rule"
+msgstr "Hiçbir kurala uymayan trafik"
+
+msgid "block"
+msgstr "engelle"
+
+msgid "directly (bypass the VPN)"
+msgstr "doğrudan (VPN'i atla)"
+
+msgid "e.g. Bank"
+msgstr "ör. Banka"
+
+msgid "e.g. Fastest"
+msgstr "ör. En hızlı"
+
+msgid "fastest, with failover (url-test)"
+msgstr "en hızlı, yedeklemeli (url-test)"
+
+msgid "goes out directly"
+msgstr "doğrudan çıkar"
+
+msgid "goes through the VPN"
+msgstr "VPN'den geçer"
+
+msgid "group of %d"
+msgstr "%d sunuculu grup"
+
+msgid "in turn (round-robin)"
+msgstr "sırayla (round-robin)"
+
+msgid "the group has no servers"
+msgstr "grupta sunucu yok"
+
+msgid "through the VPN"
+msgstr "VPN üzerinden"
+msgid "Group"
+msgstr "Grup"
+
+msgid "Rule"
+msgstr "Kural"
+
+msgid "Route the router's own traffic through the tunnel"
+msgstr "Router'ın kendi trafiğini de tünelden geçir"
+
+msgid "Besides the LAN devices, also the router itself: the package manager, time sync, update checks. Turn it on when the line only works through the tunnel. shoes' own connection to the server keeps using the WAN, so the tunnel does not loop into itself. TUN mode only."
+msgstr "LAN cihazlarının yanında router'ın kendisi de: paket yöneticisi, saat eşitleme, güncelleme kontrolleri. Hat sadece tünelden çalışıyorsa açın. shoes'un sunucuya olan kendi bağlantısı WAN'ı kullanmaya devam eder, böylece tünel kendi içine dönmez. Sadece TUN modunda."
+
+msgid "Router's own traffic"
+msgstr "Router'ın kendi trafiği"
+
+msgid "on, but not active: the WAN device is unknown"
+msgstr "açık ama etkin değil: WAN cihazı bilinmiyor"
+
+msgid "through the tunnel, once connected"
+msgstr "bağlanınca tünelden"
+msgid "WAN watchdog"
+msgstr "WAN bekçisi"
+
+msgid "A mobile modem can lose its data session while the interface still looks up. Every 30 seconds the watchdog checks the WAN: the modem's own session state (QMI modems), and whether packets still arrive. When the line is dead it restarts the WAN interface — after 1 minute for a dropped modem session, after 2 minutes for a silent line. Repeated restarts wait longer each time, up to 30 minutes. It runs even while the tunnel is off."
+msgstr "Mobil bir modem, arayüz açık görünmeye devam ederken veri oturumunu kaybedebilir. Bekçi her 30 saniyede bir WAN'ı kontrol eder: modemin kendi oturum durumunu (QMI modemler) ve paket gelip gelmediğini. Hat ölmüşse WAN arayüzünü yeniden başlatır — düşen modem oturumunda 1 dakika, sessiz kalan hatta 2 dakika sonra. Üst üste yeniden başlatmalarda her seferinde daha uzun bekler, en fazla 30 dakika. Tünel kapalıyken de çalışır."
+
+msgid "watching %s"
+msgstr "%s izleniyor"
+
+msgid "%s is not answering, check %d"
+msgstr "%s yanıt vermiyor, kontrol %d"
+
+msgid "restarting %s"
+msgstr "%s yeniden başlatılıyor"
+
+msgid "waiting for the WAN to come up"
+msgstr "WAN'ın açılması bekleniyor"
+
+msgid "starting"
+msgstr "başlıyor"
+
+msgid "Restarted the WAN once, at %s: %s"
+msgstr "WAN bir kez yeniden başlatıldı, %s: %s"
+
+msgid "Restarted the WAN %d times, last at %s: %s"
+msgstr "WAN %d kez yeniden başlatıldı, sonuncusu %s: %s"
+msgid "Empty: the server address is used."
+msgstr "Boş: sunucu adresi kullanılır."
+
+msgid "Encryption"
+msgstr "Şifreleme"
+
+msgid "Host header"
+msgstr "Host başlığı"
+
+msgid "Only if the server uses Salamander; empty: off."
+msgstr "Sadece sunucu Salamander kullanıyorsa; boş: kapalı."
+
+msgid "Paste one or more share links, one per line."
+msgstr "Bir veya birden fazla paylaşım linki yapıştırın, her satıra bir tane."
+
+msgid "Path"
+msgstr "Yol"
+
+msgid "Port hopping"
+msgstr "Port atlama"
+
+msgid "Ports to hop between, e.g. 443,20000-30000; empty: off."
+msgstr "Aralarında atlanacak portlar, ör. 443,20000-30000; boş: kapalı."
+
+msgid "Protocol: %s. To change it, paste a new link instead."
+msgstr "Protokol: %s. Değiştirmek için yeni bir link yapıştırın."
+
+msgid "Salamander obfuscation password"
+msgstr "Salamander gizleme parolası"
+
+msgid "Shadowsocks plugins are not supported"
+msgstr "Shadowsocks eklentileri desteklenmiyor"
+
+msgid "Shadowsocks runs without TLS"
+msgstr "Shadowsocks TLS olmadan çalışır"
+
+msgid "Supported: VLESS, VMess and Trojan over TCP, WebSocket or XHTTP, with TLS or REALITY; Shadowsocks (including 2022); Hysteria2; TUIC v5. Not supported: gRPC, legacy VMess (alterId), Shadowsocks plugins. fp (browser fingerprint) is ignored."
+msgstr "Desteklenen: TCP, WebSocket veya XHTTP üzerinde, TLS ya da REALITY ile VLESS, VMess ve Trojan; Shadowsocks (2022 dahil); Hysteria2; TUIC v5. Desteklenmeyen: gRPC, eski VMess (alterId), Shadowsocks eklentileri. fp (tarayıcı parmak izi) yok sayılır."
+
+msgid "UDP relay mode"
+msgstr "UDP aktarım modu"
+
+msgid "XHTTP mode"
+msgstr "XHTTP modu"
+
+msgid "automatic"
+msgstr "otomatik"
+
+msgid "h3 belongs to QUIC: it is used by Hysteria2 and TUIC, and dropped over TCP."
+msgstr "h3 QUIC'e aittir: Hysteria2 ve TUIC'te kullanılır, TCP üzerinde gönderilmez."
+
+msgid "invalid link"
+msgstr "geçersiz link"
+
+msgid "invalid vmess link"
+msgstr "geçersiz vmess linki"
+
+msgid "legacy VMess (alterId) is not supported"
+msgstr "eski VMess (alterId) desteklenmiyor"
+
+msgid "native (default)"
+msgstr "native (varsayılan)"
+
+msgid "the password is empty"
+msgstr "parola boş"
+
+msgid "unsupported Hysteria2 obfuscation"
+msgstr "desteklenmeyen Hysteria2 gizlemesi"
+
+msgid "unsupported Shadowsocks cipher"
+msgstr "desteklenmeyen Shadowsocks şifrelemesi"
+
+msgid "unsupported VMess cipher"
+msgstr "desteklenmeyen VMess şifrelemesi"
+
+msgid "unsupported link type"
+msgstr "desteklenmeyen link türü"
+
+msgid "unsupported security (tls, reality or none)"
+msgstr "desteklenmeyen güvenlik (tls, reality veya none)"
+
+msgid "unsupported transport (tcp, ws and xhttp are supported)"
+msgstr "desteklenmeyen aktarım (tcp, ws ve xhttp destekleniyor)"
+
+msgid "vision needs VLESS"
+msgstr "vision için VLESS gerekli"
+
+msgid "vision needs the tcp transport"
+msgstr "vision için tcp aktarımı gerekli"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Close all"
+msgstr "Hepsini kapat"
+
+msgid "Close every open connection? Apps reconnect on their own."
+msgstr "Bütün açık bağlantılar kapatılsın mı? Uygulamalar kendiliğinden yeniden bağlanır."
+
+msgid "Connections"
+msgstr "Bağlantılar"
+
+msgid "Could not close: %s"
+msgstr "Kapatılamadı: %s"
+
+msgid "Could not test: %s"
+msgstr "Test edilemedi: %s"
+
+msgid "Destination"
+msgstr "Hedef"
+
+msgid "Duration"
+msgstr "Süre"
+
+msgid "Each server is asked for a test page through its own connection."
+msgstr "Her sunucudan, kendi bağlantısı üzerinden bir test sayfası istenir."
+
+msgid "Fastest, with failover: new connections use %s."
+msgstr "En hızlı, yedeklemeli: yeni bağlantılar %s kullanıyor."
+
+msgid "Filter: site, IP or device"
+msgstr "Filtre: site, IP veya cihaz"
+
+msgid "In turn: connections are spread over all servers."
+msgstr "Sırayla: bağlantılar tüm sunuculara dağıtılıyor."
+
+msgid "Latency"
+msgstr "Gecikme"
+
+msgid "No connections match this filter."
+msgstr "Bu filtreye uyan bağlantı yok."
+
+msgid "No open connections right now."
+msgstr "Şu an açık bağlantı yok."
+
+msgid "Open connections"
+msgstr "Açık bağlantılar"
+
+msgid "Open the Status page"
+msgstr "Durum sayfasını aç"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Read site names"
+msgstr "Site adlarını oku"
+
+msgid "Read the site name from each new connection (TLS SNI, HTTP Host). The Traffic page shows names instead of bare addresses, and domain rules need it. Apps where the server speaks first (SSH, mail) can wait up to 0.3 seconds longer to connect."
+msgstr "Her yeni bağlantıdan site adını okur (TLS SNI, HTTP Host). Trafik sayfası çıplak adresler yerine adları gösterir; alan adı kuralları da buna ihtiyaç duyar. Önce sunucunun konuştuğu uygulamalar (SSH, e-posta) bağlanırken en fazla 0,3 saniye daha bekleyebilir."
+
+msgid "Server in use"
+msgstr "Kullanılan sunucu"
+
+msgid "Servers in use"
+msgstr "Kullanılan sunucular"
+
+msgid "Showing the newest %d of %d connections."
+msgstr "En yeni %d bağlantı gösteriliyor (toplam %d)."
+
+msgid "Test latency"
+msgstr "Gecikmeyi test et"
+
+msgid "Testing latency…"
+msgstr "Gecikme test ediliyor…"
+
+msgid "The tunnel is not running, so there is no traffic to show."
+msgstr "Tünel çalışmıyor, gösterilecek trafik yok."
+
+msgid "Traffic"
+msgstr "Trafik"
+
+msgid "Via"
+msgstr "Üzerinden"
+
+msgid "What is going through the tunnel right now. Site names are read from the connection itself (TLS SNI or HTTP Host); where there is none, the address is shown."
+msgstr "Şu an tünelden ne geçiyor. Site adları bağlantının kendisinden okunur (TLS SNI veya HTTP Host); okunamazsa adres gösterilir."
+
+msgid "direct"
+msgstr "doğrudan"
+
+msgid "invalid connection id"
+msgstr "geçersiz bağlantı kimliği"
+
+msgid "no answer"
+msgstr "yanıt yok"
+
+msgid "the tunnel is not running"
+msgstr "tünel çalışmıyor"

@@ -1,0 +1,92 @@
+{
+	"admin/vpn": {
+		"title": "VPN",
+		"order": 60,
+		"action": {
+			"type": "firstchild"
+		}
+	},
+
+	"admin/vpn/divine-talaria": {
+		"title": "Divine-Talaria",
+		"order": 10,
+		"action": {
+			"type": "firstchild"
+		},
+		"depends": {
+			"acl": [ "luci-app-divine-talaria" ]
+		}
+	},
+
+	"admin/vpn/divine-talaria/status": {
+		"title": "Status",
+		"order": 10,
+		"action": {
+			"type": "view",
+			"path": "divine-talaria/status"
+		}
+	},
+
+	"admin/vpn/divine-talaria/traffic": {
+		"title": "Traffic",
+		"order": 15,
+		"action": {
+			"type": "view",
+			"path": "divine-talaria/traffic"
+		}
+	},
+
+	"admin/vpn/divine-talaria/servers": {
+		"title": "Servers",
+		"order": 20,
+		"action": {
+			"type": "view",
+			"path": "divine-talaria/servers"
+		}
+	},
+
+	"admin/vpn/divine-talaria/groups": {
+		"title": "Groups",
+		"order": 22,
+		"action": {
+			"type": "view",
+			"path": "divine-talaria/groups"
+		}
+	},
+
+	"admin/vpn/divine-talaria/rules": {
+		"title": "Rules",
+		"order": 25,
+		"action": {
+			"type": "view",
+			"path": "divine-talaria/rules"
+		}
+	},
+
+	"admin/vpn/divine-talaria/settings": {
+		"title": "Settings",
+		"order": 30,
+		"action": {
+			"type": "view",
+			"path": "divine-talaria/settings"
+		}
+	},
+
+	"admin/vpn/divine-talaria/logs": {
+		"title": "Log",
+		"order": 40,
+		"action": {
+			"type": "view",
+			"path": "divine-talaria/logs"
+		}
+	},
+
+	"admin/vpn/divine-talaria/about": {
+		"title": "About",
+		"order": 50,
+		"action": {
+			"type": "view",
+			"path": "divine-talaria/about"
+		}
+	}
+}

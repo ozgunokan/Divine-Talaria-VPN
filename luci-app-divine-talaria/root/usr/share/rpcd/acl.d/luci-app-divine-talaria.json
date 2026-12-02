@@ -1,0 +1,18 @@
+{
+	"luci-app-divine-talaria": {
+		"description": "Access to the Divine-Talaria VPN client",
+		"read": {
+			"ubus": {
+				"divine-talaria": [ "status", "nodes", "logs", "about", "traffic", "delay_test" ],
+				"luci-rpc": [ "getHostHints" ]
+			},
+			"uci": [ "divine-talaria" ]
+		},
+		"write": {
+			"ubus": {
+				"divine-talaria": [ "import_links", "save_node", "delete_node", "connect", "disconnect", "close_connection" ]
+			},
+			"uci": [ "divine-talaria" ]
+		}
+	}
+}
